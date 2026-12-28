@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шаурма на Кенесары, 4</title>
+<meta name="claude:search" content="Сайт шаурмичной в Астане на улице Кенесары, 4: меню с фотографиями тринадцати видов шаурмы, корзина, заказ с доставкой или самовывозом, форма обратной связи и карта. При прокрутке ингредиенты складываются в готовую шаурму. Посетитель выбирает размер, соус и добавки, указывает адрес и время; владелец ведёт заказы в своей панели. Крупные натуральные фото, бордово-кремовые цвета, снимки блюд на одном тёмном столе. Другие названия: онлайн-меню, доставка еды, донер, shawarma shop website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Цвета взяты с самих фото: чесночный соус, угли, маринованная репа. Герой и слои вырезаны из студийных снимков и лежат прямо на фоне страницы. */
+:root{color-scheme:light dark;--bg:light-dark(#f3ece2,#1d0b0f);--panel:light-dark(#e7d8c3,#31141a);--ink:light-dark(#2e0f15,#f3ece2);--mute:light-dark(#6b4a4c,#c6b7a2);--line:light-dark(#c6b7a2,#5c2e36);--link:light-dark(#6a2931,#e7d8c3);--pink:#6a2931;--coal:#531b24;--side:max(4vw,16px,(100vw - 1240px)/2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 32px/1.08 "Dela Gothic One","Golos Text",sans-serif;margin:0;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:clamp(21px,2.4vw,26px)}
+p,dl,dd,ul,figure,fieldset{margin:0;padding:0;border:0}ul{list-style:none}img{display:block;max-width:100%}a{color:var(--link)}i{font-style:normal}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band{padding:clamp(48px,7vw,92px) var(--side)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 22px;border-radius:8px;background:var(--pink);color:#fff;font-weight:600;text-decoration:none;text-align:center;line-height:1.2}.btn:hover{background:#531b24}.btn:disabled{opacity:.6;cursor:default}
+.btn.low{background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}.btn.low:hover{box-shadow:inset 0 0 0 2px currentColor}
+.txtbtn{min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll>*{flex:none}
+.step{display:inline-flex;align-items:center;border-radius:8px;background:light-dark(#e7d8c3,#45202a)}.step button{width:44px;height:44px;font-size:20px;line-height:1}.step b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;min-height:68px;padding:0 var(--side);background:var(--bg)}header>div{display:contents}
+.sign{display:inline-flex;align-items:center;gap:9px;padding:7px 11px 7px 12px;border-radius:8px;background:var(--pink);color:#fff;text-decoration:none;font:700 13px/1.15 "Golos Text",sans-serif;box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3px #ffffffb0}
+.sign b{font:400 27px/1 "Dela Gothic One",sans-serif;padding-left:9px;border-left:1px solid #ffffffb0}
+header .sign{order:-1;flex:none}nav{display:flex;gap:26px;margin:0 auto 0 26px}nav a{color:inherit;text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#panel-btn{order:1;position:relative}#cart-btn{order:2;white-space:nowrap}#cart-btn[data-n="0"]{background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}header svg{flex:none}#cart-btn i{min-width:24px;padding:2px 6px;border-radius:6px;background:#fff;color:#531b24;font-size:14px}#cart-btn[data-n="0"] i,#panel-btn svg{display:none}
+#panel-btn i{min-width:24px;padding:2px 6px;border-radius:6px;background:var(--pink);color:#fff;font-size:14px}
+#cart-btn.bump{animation:bump .35s}@keyframes bump{40%{transform:scale(1.07)}}
+@media(max-width:940px){header{display:contents}header>div{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:64px;padding:0 var(--side);background:var(--bg)}header .sign{margin-right:auto}nav{margin:0;padding:0 var(--side);gap:18px;height:44px;align-items:center;font-size:15px}}
+@media(max-width:480px){#cart-btn{padding:6px 14px}#cart-btn:not([data-n="0"]) svg,#panel-btn span{display:none}#panel-btn svg{display:block}#panel-btn{padding:0;width:48px}#panel-btn i{position:absolute;right:-6px;top:-6px}nav{gap:15px;font-size:14px;justify-content:space-between}.chips{gap:6px}.chips button{padding:0 11px;font-size:15px}}
+</style>
+<header><div>
+  <a class="sign" href="#top" aria-label="Шаурма на Кенесары, 4: в начало страницы"><span>Шаурма<br>Кенесары</span><b>4</b></a>
+  <button class="btn low" id="panel-btn" type="button" aria-label="Заказы" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"/></svg><span>Заказы</span><i hidden></i></button>
+  <button class="btn" id="cart-btn" type="button" data-n="0"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h14l-1.2 11H4.200z"/><path d="M6.800 9V5a3.200 3.200 0 0 1 6.400 0v4" stroke-linecap="round"/></svg><span>Корзина</span><i></i></button></div>
+  <nav class="scroll" aria-label="Разделы"><a href="#menu">Меню</a><a href="#build">Своя шаурма</a><a href="#delivery">Доставка</a><a href="#feedback">Обратная связь</a><a href="#contacts">Контакты</a></nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center;gap:16px;min-height:clamp(480px,74vh,700px);padding:8px 2vw 28px var(--side);overflow:hidden}
+.say{display:grid;gap:20px;justify-items:start}
+h1{font-size:clamp(35px,4.200vw,52px)}
+.say p{font-size:18px}.say div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+#now{font-weight:600;font-size:16px}
+.shot{width:100%;height:auto;max-height:min(74vh,660px);object-fit:contain}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,41fr) minmax(0,59fr)}}
+@media(max-width:860px){.hero{display:block;min-height:0;padding:18px var(--side) 0}.say{max-width:560px;gap:16px}h1{font-size:clamp(35px,5.600vw,46px)}.shot{width:112vw;max-width:none;max-height:none;margin:10px 0 0 calc(50% - 57vw)}}
+@media(max-width:480px){.say p{font-size:17px}}
+.hero{color-scheme:dark;color:#f3ece2;background:radial-gradient(120% 110% at 72% 46%,#83353f 0,#6a2931 34%,#531b24 66%,#3c1119 100%)}
+.hero .btn{background:#f3ece2;color:#531b24;animation:ring 2.4s 1.4s infinite}.hero .btn:hover{background:#e7d8c3}
+@keyframes ring{0%{box-shadow:0 0 0 0 #f3ece2aa}70%,100%{box-shadow:0 0 0 16px #f3ece200}}
+.say>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.say>:nth-child(2){animation-delay:.12s}.say>:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;translate:0 28px}}
+.dish{position:relative}.dish .shot{animation:come 1s cubic-bezier(.2,.8,.2,1) both,float 6s 1s ease-in-out infinite}
+@keyframes come{from{opacity:0;scale:.88;rotate:6deg}}@keyframes float{50%{translate:0 -12px}}
+.steam{position:absolute;left:48%;top:30%;width:9%;aspect-ratio:1/2.2;border-radius:50%;background:radial-gradient(closest-side,#fff7,#fff0);filter:blur(9px);opacity:0;pointer-events:none;animation:steam 3.6s ease-out infinite}
+.steam+.steam{left:58%;top:22%;animation-delay:1.2s}.steam+.steam+.steam{left:66%;top:16%;animation-delay:2.4s}
+@keyframes steam{0%{opacity:0;translate:0 20%;scale:.6}35%{opacity:.7}100%{opacity:0;translate:30% -120%;scale:1.7}}
+@media(max-width:860px){.dish .shot{animation:come 1s both}.hero{padding-bottom:8px}}
+</style>
+<section class="hero">
+  <div class="say">
+    <h1>Шаурма на&nbsp;Кенесары,&nbsp;4</h1>
+    <p>Курица и говядина с вертела, свежие овощи, соусы и поджаренный лаваш. Привезём по Астане или приготовим к вашему приходу.</p>
+    <div><a class="btn" href="#menu">Выбрать шаурму</a><a class="btn alt" href="#build">Собрать свою</a><p id="now"></p></div>
+  </div>
+  <div class="dish" id="dish"><div class="stage3 toss" id="toss" aria-hidden="true"></div><img class="shot" src="img/hero.webp" srcset="img/hero-m.webp 1100w, img/hero.webp 2000w" sizes="(max-width:860px) 112vw, 56vw" width="2000" height="1297" fetchpriority="high" alt="Говяжья шаурма с томатами, огурцами и зеленью на мраморной доске, рядом миска белого соуса"><i class="steam" aria-hidden="true"></i><i class="steam" aria-hidden="true"></i><i class="steam" aria-hidden="true"></i><button class="again" type="button" id="again" hidden>Показать ещё раз</button></div>
+</section>
+
+<section class="how" id="how" aria-label="Как заказать">
+  <ol>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 34 30 10c4-2 10 3 8 8L20 40c-3 3-12-3-10-6ZM30 10c-1 6 2 9 8 8"/></svg><div><b>1. Выберите шаурму</b><p>Нажмите «Выбрать», отметьте размер и соус.</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M9 17h30l-3 24H12ZM17 22v-9c0-9 14-9 14 0v9"/></svg><div><b>2. Откройте корзину</b><p>Кнопка «Корзина» всегда вверху экрана.</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 43s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24ZM24 24a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/></svg><div><b>3. Напишите адрес</b><p>Привезём или приготовим к самовывозу. Оплата при получении.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.how{background:light-dark(#e7d8c3,#31141a);padding:clamp(26px,3.5vw,44px) var(--side)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px}.how li{display:flex;gap:16px;align-items:flex-start}
+.how svg{flex:none;width:56px;height:56px;padding:6px;border-radius:50%;background:#6a2931;fill:none;stroke:#f3ece2;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.how b{display:block;font-size:18px;line-height:1.3}.how p{color:var(--mute);font-size:15px;line-height:1.4}
+.how path{stroke-dasharray:1;stroke-dashoffset:0}.how.rv path{stroke-dashoffset:1}.how.rv.on path{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease .2s}
+.how.rv li{opacity:0;translate:0 24px}.how.rv.on li{opacity:1;translate:0;transition:opacity .5s,translate .5s}
+.how.rv.on li:nth-child(2),.how.rv.on li:nth-child(2) path{transition-delay:.35s}.how.rv.on li:nth-child(3),.how.rv.on li:nth-child(3) path{transition-delay:.7s}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.stage3{position:relative;aspect-ratio:1.3;container-type:size;isolation:isolate}
+.stage3 canvas{display:block;width:100%;height:100%}
+.hero .btn.alt{background:none;color:#f3ece2;box-shadow:inset 0 0 0 2px #e7d8c399;animation:none}.hero .btn.alt:hover{background:#f3ece21c}
+.hero .say div{gap:10px 14px}.hero #now{flex-basis:100%}
+.toss{position:absolute;left:10%;right:10%;top:50%;translate:0 -50%;z-index:2;opacity:0;pointer-events:none}
+.dish.playing .toss{opacity:1}.dish.playing .shot,.dish.playing .steam{visibility:hidden;animation:none}
+.again{position:absolute;right:12px;bottom:0;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#2e0f15b0;color:#f3ece2;font:600 14px "Golos Text",sans-serif;cursor:pointer}.again:hover{background:#2e0f15}
+@media(max-width:860px){.toss{left:2%;right:2%}.dish.playing{margin-top:6px}}
+.build{padding:clamp(30px,4.500vw,60px) var(--side);scroll-margin-top:60px}
+.build h2{margin:0 0 6px}.build>p{margin:0 0 22px;color:var(--mute);max-width:60ch}
+.kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.board{position:sticky;top:84px;border-radius:22px;padding:2% 6% 4%;background:radial-gradient(90% 90% at 50% 58%,#7a313c,#531b24 55%,#2c0b11);overflow:hidden}
+.board .stage3{max-width:calc((100vh - 170px)*1.3);margin:0 auto}
+.pick{display:grid;gap:20px;min-width:0}.pick fieldset{border:0;padding:0;margin:0;min-width:0}.pick legend{font-weight:700;font-size:18px;margin-bottom:9px;padding:0}.pick legend i{font:400 14px "Golos Text",sans-serif;color:var(--mute);margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.tile{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 6px 10px;border-radius:14px;background:var(--panel);text-align:center;line-height:1.25;font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 2px #0000;transition:box-shadow .2s,translate .2s}
+.tile:hover{translate:0 -2px}.tile:active{scale:.97}
+.tile input{position:absolute;opacity:0;pointer-events:none}.tile img,.tile svg{width:86%;height:52px;object-fit:contain}
+.tile small{font-weight:400;font-size:13px;color:var(--mute)}
+.tile:has(:checked){box-shadow:inset 0 0 0 2px var(--link);background:light-dark(#fff8ef,#4a1d26)}
+.tile:has(:checked)::after{content:"✓";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#6a2931;color:#fff;font-size:13px;line-height:22px;animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{scale:0}}
+.tile:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px}.tile:has(:disabled){opacity:.45;cursor:default}
+.total{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;padding:12px 0 14px;background:var(--bg);border-top:1px solid var(--line)}
+.total p{font-size:14px;color:var(--mute);line-height:1.4;min-height:2.8em}
+.total div{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.total b{font:400 28px "Dela Gothic One",sans-serif;margin-right:auto;font-variant-numeric:tabular-nums}
+@media(min-width:1100px){.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.four .tile{font-size:14px}}
+@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}.board{top:64px;z-index:3;border-radius:16px;padding:0 9% 2%}.board .stage3{max-width:calc(30vh*1.3)}.total p{display:none}.total{padding:10px 0}.total div{gap:8px 12px}.total b{font-size:23px}.total .txtbtn{font-size:14px}.tiles{gap:7px}.tile{font-size:14px}}
+</style>
+<section class="build" id="build">
+  <h2>Соберите свою шаурму</h2>
+  <p>Нажимайте на начинки: они падают на лаваш, а цена считается сразу.</p>
+  <div class="kit">
+    <div class="board"><div class="stage3" id="mine" role="img" aria-label="Ваша шаурма"></div></div>
+    <form class="pick" id="pick"></form>
+  </div>
+</section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.chips{display:flex;gap:8px;margin-inline:calc(-1*var(--side));padding-inline:var(--side)}.chips button{min-height:44px;padding:0 16px;border-radius:8px;transition:background .25s,color .25s;background:var(--panel);font-weight:500}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){.chips{margin:0;padding:0}}
+#list h3{margin:clamp(32px,4vw,52px) 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+.card{display:flex;flex-direction:column;transition:translate .25s}.card:hover{translate:0 -5px}.card .ph{border-radius:14px;box-shadow:0 10px 22px -14px #2e0f15}
+.card.rv{opacity:0;transform:translateY(34px) scale(.97)}.card.rv.on{opacity:1;transform:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1),translate .25s}
+.fly{position:fixed;z-index:9;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;background:#6a2931;box-shadow:0 0 0 3px #f3ece2;pointer-events:none}.card .ph{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover img{transform:scale(1.07)}
+.card h4{margin:14px 0 4px;font-size:18px;line-height:1.25;font-weight:700}.card p{color:var(--mute);font-size:15px;line-height:1.42;margin-bottom:14px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto}.buy b{white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}.buy .btn{min-height:44px;padding:4px 18px;background:var(--pink);color:#fff}.buy .btn:hover{background:#531b24}.buy .btn.in{background:var(--panel);color:var(--ink)}
+.big{grid-column:span 2;grid-row:span 2}.big.r{grid-column:3/span 2;grid-row:1/span 2}.grid.plate{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big .ph{flex:1;aspect-ratio:auto;min-height:220px}
+.big h4,.wide h4{font:400 clamp(21px,2.3vw,27px)/1.12 "Dela Gothic One",sans-serif;margin-top:18px}.big p{font-size:16px;max-width:52ch}
+.flat .card{grid-column:auto;grid-row:auto}.flat .ph{flex:none;aspect-ratio:4/3;min-height:0}
+@media(max-width:860px){.grid,.grid.plate{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}.big,.big.r,.wide{grid-column:1/-1;grid-row:auto}.big .ph,.wide .ph{flex:none;aspect-ratio:3/2}.flat .card{grid-column:auto}}
+@media(max-width:480px){.grid{gap:28px 14px}.card h4{font-size:16px}.card p{font-size:14px;line-height:1.38}.card:not(.big,.wide) .btn{width:100%}.flat .card .btn{width:100%}.flat .big h4,.flat .wide h4{font:700 16px/1.25 "Golos Text",sans-serif;margin-top:14px}}
+#extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#extras li{display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid var(--line)}#extras span:first-child{flex:1;font-weight:600;line-height:1.3}#extras span i{display:block;color:var(--mute);font-weight:400;font-size:14px}#extras>li>b{white-space:nowrap;font-variant-numeric:tabular-nums}#extras .step{background:var(--panel)}
+@media(max-width:700px){#extras{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--mute);font-size:14px;margin-top:22px;max-width:70ch}
+</style>
+<section class="band" id="menu" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="top"><h2>Меню</h2><div class="chips scroll" id="chips" role="group" aria-label="Показать по начинке"></div></div>
+  <div id="list"></div>
+  <h3 style="margin:clamp(40px,5vw,64px) 0 8px">Добавки и напитки</h3>
+  <ul id="extras"></ul>
+  <p class="note">Состав, граммовка, цены, часы работы и условия доставки пока примерные.</p>
+</section>
+
+<style>
+.inside{color-scheme:dark;color:#f3ece2;--top:68px;--H:clamp(430px,calc(100svh - var(--top)),820px);--pin:calc(var(--top) + max(0px,(100svh - var(--top) - var(--H))/2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,58vw);background:var(--coal)}
+.inside .txt{position:sticky;top:var(--pin);height:var(--H);display:grid;gap:20px;align-content:center;justify-items:start;padding:0 16px 0 var(--side)}.inside p{max-width:44ch;font-size:17px}
+.run{height:calc(var(--H) + 120svh)}.stage{position:sticky;top:var(--pin);height:var(--H);width:min(100%,calc(var(--H)*.98));margin-inline:auto;container-type:size}
+.stage *{--u:min(.8cqh,1.060cqw)}.pile,.fin{position:absolute;inset:0}.stage ul{display:contents}
+.stage img{position:absolute;left:50%;top:calc(var(--y)*1%);width:calc(var(--w)*var(--u));height:auto;max-width:none;translate:-50% -50%;will-change:transform}
+.gnd{position:absolute;left:50%;top:calc(var(--y)*1%);width:calc(var(--w)*var(--u));height:calc(9*var(--u));translate:-50% -50%;background:radial-gradient(closest-side,#00000038,#0000)}
+.lab{position:absolute;left:0;top:calc(var(--y)*1%);translate:0 -50%;display:flex;align-items:center;width:calc(50% - var(--w)*var(--u)/2 + 4px);min-width:max-content;opacity:var(--o,1);font-size:15px;font-weight:600;line-height:1.2}.lab.r{left:auto;right:0;flex-direction:row-reverse}
+.lab span{flex:none;padding:8px 14px;border-radius:8px;background:light-dark(#fff,var(--coal));box-shadow:inset 0 0 0 1px currentColor}.lab::after{content:"";flex:1;height:1px;background:currentColor}
+.pile{transition:opacity .22s,transform .4s;transform-origin:50% 58%}.fin{opacity:0;transform:scale(.8) rotate(6deg);transform-origin:50% 58%;transition:opacity .22s,transform .45s cubic-bezier(.25,1.250,.5,1)}
+.done .pile{opacity:0;transform:scale(.84,.94) rotate(-5deg)}.done .fin{opacity:1;transform:none}
+.fin{--fw:min(92cqh,104cqw)}.fin img{width:var(--fw)}.fin .gnd{top:calc(50% + var(--fw)*.385);width:calc(var(--fw)*.78);height:calc(var(--fw)*.09)}.fin .btn{display:none}
+.inside .btn{background:#f3ece2;color:#531b24}.inside .btn:hover{background:#e7d8c3}
+@media(max-width:940px){.inside{--top:64px}}
+@media(max-width:860px){.inside{--H:clamp(430px,calc(100svh - var(--top)),660px);grid-template-columns:minmax(0,1fr)}.inside .txt{position:static;height:auto;gap:16px;padding:48px var(--side) 20px}.stage{width:calc(100% - 24px)}.stage *{--u:min(.8cqh,1.250cqw)}.run{height:calc(var(--H) + 105svh)}
+.fin{--m:44cqh}.fin img{top:var(--m)}.fin .gnd{top:calc(var(--m) + var(--fw)*.385)}.fin .btn{position:absolute;display:flex;width:max-content;left:50%;top:calc(var(--m) + var(--fw)*.46);translate:-50% 0;visibility:hidden}.done .fin .btn{visibility:visible}}
+@media(max-width:480px){.lab{font-size:13px}.lab span{padding:6px 9px;text-align:center;max-width:82px}.lab{min-width:0}}
+@media(prefers-reduced-motion:reduce){.run{height:auto}.inside .txt,.stage{position:relative;top:0}.mo{display:none}}
+</style>
+<section class="inside" id="inside">
+  <div class="txt"><h2>Что внутри</h2>
+    <p>Это «Говяжья классическая». <span class="mo">Листайте вниз, и она соберётся слой за слоем.</span> В любой шаурме можно поменять соус, убрать то, что вы не едите, и добавить мясо, сыр или халапеньо.</p>
+    <button class="btn" type="button" data-open="beef">Собрать такую</button></div>
+  <div class="run"><div class="stage" id="stage">
+    <div class="pile" aria-hidden="true"><i class="gnd" data-r="8" style="--w:62;--y:94.6"></i>
+      <img src="img/l-lav.webp" data-r="0" style="--w:58;--y:87.2" width="1000" height="445" loading="lazy" alt="">
+      <img src="img/l-meat.webp" data-r="-6" style="--w:50;--y:69.6" width="900" height="412" loading="lazy" alt="">
+      <img src="img/l-tom.webp" data-r="-12" style="--w:45;--y:55" width="820" height="331" loading="lazy" alt="">
+      <img src="img/l-pk.webp" data-r="-16.5" style="--w:45;--y:43.8" width="820" height="250" loading="lazy" alt="">
+      <img src="img/l-on.webp" data-r="-20" style="--w:42;--y:33.2" width="780" height="303" loading="lazy" alt="">
+      <img src="img/l-sauce.webp" data-r="-26" style="--w:36;--y:21.6" width="660" height="311" loading="lazy" alt="">
+      <img src="img/l-gr.webp" data-r="-32" style="--w:38;--y:9.4" width="700" height="325" loading="lazy" alt="">
+    </div>
+    <ul>
+    <li class="lab l" style="--w:38;--y:9.4"><span>Свежая зелень</span></li>
+    <li class="lab r" style="--w:36;--y:22.6"><span>Белый соус</span></li>
+    <li class="lab l" style="--w:42;--y:33.2"><span>Красный лук</span></li>
+    <li class="lab r" style="--w:45;--y:43.8"><span>Солёные огурцы</span></li>
+    <li class="lab l" style="--w:45;--y:55"><span>Томаты</span></li>
+    <li class="lab r" style="--w:50;--y:69.6"><span>Говядина</span></li>
+    <li class="lab l" style="--w:43;--y:94.4"><span>Лаваш</span></li>
+    </ul>
+    <div class="fin"><i class="gnd"></i><img src="img/wrap.webp" style="--y:50" width="1300" height="1047" loading="lazy" alt="Готовая говяжья шаурма: мясо, томаты, огурцы, лук, зелень и белый соус в поджаренном лаваше"><button class="btn" type="button" data-open="beef">Собрать такую</button></div>
+  </div></div>
+</section>
+
+<style>
+.deliver{display:grid;grid-template-columns:minmax(0,1fr) 42vw;background:var(--pink);color:#fff}
+.deliver>div{padding:clamp(48px,7vw,92px) clamp(24px,4vw,64px) clamp(48px,7vw,92px) var(--side);display:grid;gap:30px;align-content:center}
+.deliver img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;min-height:420px}
+.deliver dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.deliver dt{font-weight:600}.deliver dd b{display:block;font:400 clamp(25px,2.700vw,36px)/1.25 "Dela Gothic One",sans-serif;white-space:nowrap}.deliver dd b i{font:700 .86em "Golos Text",sans-serif}
+.deliver p{font-size:18px;max-width:52ch}
+@media(max-width:1060px){.deliver{grid-template-columns:minmax(0,1fr)}.deliver>div{padding-right:var(--side)}.deliver img{aspect-ratio:16/9;min-height:0;height:auto;object-position:50% 35%}}
+@media(max-width:520px){.deliver dl{grid-template-columns:minmax(0,1fr);gap:0}.deliver dl div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff59}.deliver dd{text-align:right;font-size:15px}.deliver dd b{font-size:24px}.deliver p{font-size:17px}}
+</style>
+<section class="deliver" id="delivery">
+  <div><h2>Доставка по Астане</h2><dl id="zones"></dl><p id="dtext"></p></div>
+  <img src="img/hand.webp" width="1200" height="900" loading="lazy" alt="Шаурма в бумажной упаковке в руке">
+</section>
+
+<style>
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(28px,6vw,88px);align-items:stretch}
+.talk>div>p{margin:14px 0 26px;max-width:54ch}.talk figure{position:relative;min-height:420px;margin-right:calc(-1*var(--side));margin-block:calc(-1*clamp(48px,7vw,92px))}.talk figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 78%}
+@media(max-width:860px){.talk{grid-template-columns:minmax(0,1fr)}.talk figure{margin:0 calc(-1*var(--side)) calc(-1*clamp(48px,7vw,92px));min-height:0;aspect-ratio:4/3}}
+.form{display:grid;gap:18px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.row.t{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f{display:block;font-weight:600;font-size:15px}.f small{font-size:14px;font-weight:400;color:var(--mute)}
+.f input,.f textarea,.f select{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 13px;border:1px solid light-dark(#a8937c,#8a5a62);border-radius:8px;background:light-dark(#fbf8f3,#240d12);font-size:16px;font-weight:400;line-height:1.4}.f textarea{min-height:112px;resize:vertical}
+.f [aria-invalid]{border:2px solid var(--link)}.f .err{display:block;margin-top:5px;color:var(--link);font-weight:500;font-size:14px}.f .err:empty{display:none}
+legend{padding:0;margin-bottom:8px;font-weight:600;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{position:relative;display:flex}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.opt span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:7px 14px;border-radius:8px;box-shadow:inset 0 0 0 1px light-dark(#a8937c,#8a5a62);font-weight:500;font-size:15px;line-height:1.25}.opt i{color:var(--mute);font-size:14px;font-weight:400}
+.opt input:checked+span{box-shadow:inset 0 0 0 2px var(--link);background:light-dark(#e7d8c3,#4a1d26)}.opt input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.opts.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.opts.eq span{width:100%}
+.stars{display:flex}.stars label{position:relative;width:44px;height:44px;display:grid;place-items:center}.stars input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.stars svg{width:32px;height:32px;fill:none;stroke:var(--mute);stroke-width:1.600;stroke-linejoin:round}.stars[data-n="1"] label:nth-child(-n+1) svg,.stars[data-n="2"] label:nth-child(-n+2) svg,.stars[data-n="3"] label:nth-child(-n+3) svg,.stars[data-n="4"] label:nth-child(-n+4) svg,.stars[data-n="5"] label svg{fill:var(--pink);stroke:var(--pink)}.stars input:focus-visible+svg{outline:3px solid var(--link);border-radius:6px}
+.sent{display:grid;gap:16px;justify-items:start}.sent pre,#s-done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:0;padding:14px;width:100%;border-radius:8px;background:light-dark(#e7d8c3,#45202a)}.acts{display:flex;flex-wrap:wrap;gap:10px}
+.fine{color:var(--mute);font-size:14px;line-height:1.45}
+</style>
+<section class="band talk" id="feedback">
+  <div><h2>Напишите нам</h2><p>Что понравилось, что нет, чего не хватает в меню. Если ждёте ответа, оставьте номер.</p>
+    <form class="form" id="fb" novalidate>
+      <fieldset><legend>О чём сообщение</legend><div class="opts" id="fb-kind"></div></fieldset>
+      <fieldset id="fb-rate"><legend>Оценка</legend><div class="stars" id="stars"></div></fieldset>
+      <label class="f">Сообщение<textarea id="b-text" name="text" maxlength="1500"></textarea><span class="err" role="alert"></span></label>
+      <div class="row"><label class="f">Имя<input id="b-name" name="name" autocomplete="name" maxlength="60"></label><label class="f">Телефон<input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7"><span class="err" role="alert"></span></label></div>
+      <div><button class="btn" id="b-send">Отправить сообщение</button></div>
+    </form>
+    <div class="sent" id="fb-sent" aria-live="polite" hidden></div>
+  </div>
+  <figure><img src="img/spit.webp" width="1000" height="1350" loading="lazy" alt="Повар срезает курицу с вертела"></figure>
+</section>
+
+<style>
+footer{background:var(--coal);color:#f3ece2}footer a{color:#e7d8c3}
+.place{display:grid;grid-template-columns:minmax(0,1fr) 54vw}.place>div:first-child{display:grid;gap:18px;align-content:center;justify-items:start;padding:clamp(44px,6vw,80px) 28px clamp(44px,6vw,80px) var(--side);font-size:18px}
+.map{position:relative;min-height:440px;background:url(img/map.webp) 50% 50%/cover}.map .sign{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 11px));box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3px #ffffffb0,0 6px 18px #0006}.map .sign::after{content:"";position:absolute;left:50%;top:100%;border:9px solid transparent;border-top:11px solid var(--pink);border-bottom:0;transform:translateX(-50%)}
+.map small{position:absolute;right:0;bottom:0;padding:3px 8px;background:#ffffffe0;color:#21140f;font-size:13px}.map small a{color:#1a4fa0}
+:root[data-theme=dark] .map{filter:brightness(.86)}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px}.links a{padding:10px 0;font-weight:600}
+.legal{padding:22px var(--side) 34px;border-top:1px solid #7a3a44;color:#c6b7a2;font-size:14px}.legal summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.legal p{max-width:100ch;padding-top:6px}
+@media(max-width:860px){.place{grid-template-columns:minmax(0,1fr)}.map{min-height:0;aspect-ratio:10/7}.place>div:first-child{padding-bottom:28px;padding-right:var(--side)}}
+</style>
+<footer id="contacts">
+  <div class="place">
+    <div><h2>Где мы</h2><p>Астана, улица Кенесары, 4</p><p id="hours"></p><p id="tel" hidden></p>
+      <div class="links"><a href="https://2gis.kz/astana/search/%D0%9A%D0%B5%D0%BD%D0%B5%D1%81%D0%B0%D1%80%D1%8B%2C%204" target="_blank" rel="noopener">Открыть в 2ГИС</a><a href="https://www.google.com/maps/search/?api=1&amp;query=51.1613871%2C71.4001784" target="_blank" rel="noopener">Открыть в Google Картах</a></div></div>
+    <div class="map"><span class="sign"><span>Шаурма<br>Кенесары</span><b>4</b></span><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small></div>
+  </div>
+  <div class="legal"><details><summary>Авторы фотографий</summary><p id="credits"></p></details></div>
+</footer>
+
+<style>
+dialog .in{overscroll-behavior:contain}dialog{padding:0;border:0;background:var(--panel);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#2b0a10b0}
+.x{flex:none;width:44px;height:44px;border-radius:8px;font-size:26px;line-height:1}.x:hover{background:light-dark(#e7d8c3,#45202a)}
+#sheet{width:min(960px,calc(100vw - 32px));max-height:min(720px,calc(100dvh - 32px));border-radius:12px;overflow:hidden}
+#sheet form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);max-height:inherit}
+#sheet .pic{position:relative}#sheet .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sheet .body{display:flex;flex-direction:column;max-height:min(720px,calc(100dvh - 32px))}#sheet .in{overflow-y:auto;padding:22px 24px;display:grid;gap:20px;align-content:start}
+#sheet .hd{display:flex;gap:12px;justify-content:space-between}#sheet .hd p{color:var(--mute);margin-top:6px}
+.bar{display:flex;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:var(--panel)}.bar .btn{flex:1}
+@media(max-width:720px){#sheet{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:12px 12px 0 0}#sheet form{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);max-height:94dvh}#sheet .pic{height:28dvh}#sheet .body{max-height:66dvh}#sheet .in{padding:18px 16px}.bar{padding:12px 16px}}
+#cart{width:min(480px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto}#cart[open]{display:flex;flex-direction:column}
+#cart>.hd{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 12px 12px 24px;border-bottom:1px solid var(--line)}#cart>.hd h2{font-size:24px}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}.pane>.in{flex:1;overflow-y:auto;padding:20px 24px;display:grid;gap:20px;align-content:start}.pane>.bar{flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 14px;padding-bottom:18px;border-bottom:1px solid var(--line)}.line img{grid-row:1/3;width:76px;height:76px;object-fit:cover}.line.nopic{grid-template-columns:minmax(0,1fr) auto}.line p{color:var(--mute);font-size:14px;line-height:1.4}.line>b{white-space:nowrap}.line .ctl{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}.line.nopic .ctl{grid-column:1/-1}
+.free{padding:12px 14px;border-radius:8px;background:light-dark(#e7d8c3,#4a1d26);font-size:15px}.free div{height:6px;margin-top:8px;border-radius:3px;background:light-dark(#c6b7a2,#6a2931)}.free div i{display:block;height:100%;border-radius:3px;background:var(--pink)}
+.more{display:grid;gap:2px}.more li{display:flex;align-items:center;gap:12px;min-height:48px}.more span{flex:1}.plus{width:44px;height:44px;border-radius:8px;background:light-dark(#e7d8c3,#45202a);font-size:20px}
+.sum{display:grid;gap:4px}#f-sum{padding-top:16px;border-top:1px solid var(--line)}.sum div{display:flex;justify-content:space-between;gap:12px}.sum .all{font-weight:700;font-size:19px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:14px;line-height:1.25;color:var(--mute)}.track li{padding-top:10px;border-top:6px solid light-dark(#c6b7a2,#5c2e36)}.track .on{border-color:var(--pink);color:var(--ink);font-weight:600}
+@media(max-width:480px){.pane>.in{padding:16px}#cart>.hd{padding-left:16px}}
+#chip{position:fixed;left:16px;bottom:16px;z-index:6;box-shadow:0 6px 24px #0005}
+</style>
+<dialog id="sheet" aria-labelledby="sh-name"><form id="sheet-form"></form></dialog>
+
+<dialog id="cart" aria-labelledby="ct">
+  <div class="hd"><h2 id="ct" tabindex="-1" style="outline:0">Корзина</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="pane" id="s-cart"><div class="in" id="cart-in"></div><div class="bar" id="cart-bar"></div></div>
+  <form class="pane" id="s-form" novalidate hidden><div class="in">
+    <fieldset><legend>Как получить</legend><div class="opts eq" id="f-way"></div></fieldset>
+    <div class="form" id="f-addr">
+      <fieldset><legend>Куда везём</legend><div class="opts eq" id="f-zone"></div></fieldset>
+      <label class="f">Улица и дом<input id="o-street" name="street" autocomplete="street-address" maxlength="120"><span class="err" role="alert"></span></label>
+      <div class="row t"><label class="f">Квартира<input id="o-flat" name="flat" maxlength="12"></label><label class="f">Подъезд<input id="o-entr" name="entr" maxlength="12"></label><label class="f">Этаж<input id="o-floor" name="floor" maxlength="6" inputmode="numeric"></label></div>
+    </div>
+    <label class="f">Когда<select id="o-time" name="time"></select></label>
+    <div class="row"><label class="f">Имя<input id="o-name" name="name" autocomplete="name" maxlength="60"><span class="err" role="alert"></span></label><label class="f">Телефон<input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7"><span class="err" role="alert"></span></label></div>
+    <div class="opts"><label class="opt"><input id="o-nocall" type="checkbox" name="nocall" value="1"><span>Не звонить, написать в WhatsApp</span></label></div>
+    <fieldset><legend>Оплата при получении</legend><div class="opts" id="f-pay"></div></fieldset>
+    <label class="f" id="f-change">С какой суммы нужна сдача<input id="o-change" name="change" inputmode="numeric" maxlength="8" placeholder="10 000"></label>
+    <label class="f">Комментарий <small>аллергия, домофон, пожелания</small><textarea id="o-note" name="note" maxlength="500" style="min-height:80px"></textarea></label>
+    <div class="sum" id="f-sum"></div><p class="fine">Отправляя заказ, вы соглашаетесь на обработку имени, телефона и адреса для его доставки.</p>
+  </div><div class="bar"><button class="btn" id="o-send"></button></div></form>
+  <div class="pane" id="s-done" aria-live="polite" hidden><div class="in" id="done-in"></div><div class="bar" id="done-bar"></div></div>
+</dialog>
+<button class="btn" id="chip" type="button" hidden></button>
+
+<style>
+#panel{width:min(1040px,100vw);max-width:100vw;height:min(720px,calc(100dvh - 32px));max-height:100dvh;border-radius:12px}#panel[open]{display:flex;flex-direction:column}
+#panel>.hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 14px 14px 24px;border-bottom:1px solid var(--line)}#panel>.hd h2{font-size:24px}#panel .chips{margin:0;padding:0;flex:1}#panel .chips button{background:light-dark(#e7d8c3,#45202a)}#panel .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#panel .in{flex:1;overflow-y:auto;padding:20px 24px;display:grid;gap:16px;align-content:start}
+.ord{display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr) auto;gap:10px 28px;padding:18px 0;border-bottom:1px solid var(--line)}.ord>*{display:grid;gap:4px;align-content:start}.ord .acts{display:flex;flex-direction:column;gap:6px}.ord h4{margin:0;font-size:18px}.ord li{line-height:1.4}.ord li small,.ord .fine{font-size:14px;color:var(--mute)}.ord a{font-weight:600}
+.warn{padding:14px 16px;border-radius:8px;background:light-dark(#e7d8c3,#4a1d26)}
+.empty{padding:36px 0;display:grid;gap:8px;max-width:52ch}
+@media(max-width:760px){#panel{width:100vw;height:100dvh;border-radius:0}.ord{grid-template-columns:minmax(0,1fr)}.ord .acts{flex-direction:row}#panel .in{padding:16px}#panel>.hd{padding:10px 16px 12px}#panel>.hd h2{flex:1}#panel #p-tabs{order:9;flex:1 0 100%}}
+</style>
+<dialog id="panel" aria-labelledby="pt"><div class="hd"><h2 id="pt">Заказы</h2><div class="chips scroll" id="p-tabs" role="group" aria-label="Что показать"></div><button class="x" type="button" data-close aria-label="Закрыть">×</button></div><div class="in" id="p-in"></div></dialog>
+
+<script>
+{
+/* ===== Настройки шаурмичной: правьте здесь ===== */
+const SHOP = {
+  phone: '',                 // номер WhatsApp только цифрами, например 77010000000; пусто — гость сам выбирает чат
+  open: 10, close: 23,       // часы работы по времени Астаны
+  free: 7000,                // бесплатная доставка от этой суммы, ₸
+  zones: { right: { n: 'Правый берег', fee: 600, t: '40–60 минут' }, left: { n: 'Левый берег', fee: 900, t: '60–80 минут' } },
+  self: { n: 'Самовывоз', t: '15–20 минут' }
+};
+/* pic — имя файла фото, если оно не совпадает с id; g — раздел, f — начинка для фильтра, p — цены по размерам, w — граммы, no — что можно убрать */
+const MENU = [
+  { id: 'beef', pic: 'classic', g: 'lavash', c: 'big', f: 'beef', n: 'Говяжья классическая', d: 'Говядина с вертела, томаты, солёные огурцы, красный лук, зелень и белый соус. Завёрнутую шаурму обжариваем, пока лаваш не станет хрустящим.', p: [2290, 2890], w: [350, 500], no: ['лука', 'огурцов', 'томатов', 'зелени'], alt: 'Говяжья шаурма целиком: мясо, томаты, огурцы и зелень в румяном лаваше' },
+  { id: 'chicken', g: 'lavash', f: 'chicken', n: 'Куриная классическая', d: 'Курица, солёные огурцы, картофель, чесночный соус', p: [1990, 2590], w: [350, 500], no: ['огурцов', 'картофеля'], alt: 'Шаурма с курицей, огурцами и чесночным соусом' },
+  { id: 'halves', g: 'lavash', f: 'chicken', n: 'Куриная с овощами', d: 'Курица, свежий огурец, зелёный салат, розовый соус', p: [2090, 2690], w: [350, 500], no: ['огурца', 'салата'], alt: 'Две половины шаурмы с курицей и овощами' },
+  { id: 'beeffries', g: 'lavash', f: 'beef', n: 'Говяжья с картошкой', d: 'Говядина, картофель фри, томаты, лук, белый и острый соус', p: [2390, 2990], w: [380, 540], no: ['лука', 'томатов', 'острого соуса'], alt: 'Поджаренная шаурма с говядиной' },
+  { id: 'veg', g: 'lavash', f: 'veg', n: 'Овощная острая', d: 'Овощи с гриля, сыр, лук и острый томатный соус', p: [1690, 2190], w: [320, 460], no: ['лука', 'сыра'], alt: 'Овощная шаурма в тонком лаваше на гриле' },
+  { id: 'pita', g: 'bread', c: 'big r', f: 'beef', n: 'Донер в пите', d: 'Тонко срезанная говядина, томаты, красный лук и петрушка в мягкой пите. Самая мясная в меню.', p: [2690], w: [420], no: ['лука', 'томатов', 'петрушки'], alt: 'Донер с говядиной, томатами и петрушкой в пите' },
+  { id: 'pistachio', g: 'bread', f: 'beef', n: 'С фисташкой', d: 'Говядина, кунжутный и манговый соусы, дроблёная фисташка', p: [2990], w: [380], no: ['фисташки', 'мангового соуса'], alt: 'Пита с говядиной, кунжутным соусом и фисташкой' },
+  { id: 'gyros', g: 'bread', f: 'chicken', n: 'Куриная в пите', d: 'Курица, картофель фри, красный лук, петрушка', p: [2190], w: [380], no: ['лука', 'картофеля', 'петрушки'], alt: 'Две питы с курицей, картофелем фри и красным луком' },
+  { id: 'cheese', g: 'bread', f: 'chicken', n: 'Куриная с сыром', d: 'Курица под расплавленным сыром в горячем багете', p: [2290], w: [360], no: [], alt: 'Запечённый багет с курицей и сыром, разломленный пополам' },
+  { id: 'bun', g: 'bread', f: 'beef', n: 'Говядина в булке', d: 'Томлёная говядина, зелень, лук, белый и тёмный соус', p: [2590], w: [400], no: ['лука', 'зелени'], alt: 'Булка из печи с томлёной говядиной и белым соусом' },
+  { id: 'platter', g: 'plate', c: 'wide', f: 'mix', n: 'Большое ассорти', d: 'Курица, говядина, хумус, табуле, фалафель, овощи и лепёшки. На двоих или троих.', p: [5990], w: [950], no: [], plain: 1, alt: 'Тарелка с курицей, говядиной, хумусом и фалафелем' },
+  { id: 'falafel', pic: 'falafel-bowl', g: 'plate', f: 'veg', n: 'Фалафель', d: 'Жареные шарики из нута с кунжутом, маринованная репа, солёные огурцы и салат', p: [2290], w: [380], no: ['репы', 'огурцов'], alt: 'Пять шариков фалафеля с розовой маринованной репой в белой миске' },
+  { id: 'plate', g: 'plate', f: 'chicken', n: 'Куриная на тарелке', d: 'Курица в тонкой лепёшке, котлеты из нута, салат, соус', p: [2890], w: [480], no: ['салата'], alt: 'Курица в лепёшке с салатом и соусом на тарелке' }
+];
+const GROUPS = { lavash: 'В лаваше', bread: 'В пите и булке', plate: 'На тарелке' };
+const FILL = { all: 'Всё', chicken: 'Курица', beef: 'Говядина', veg: 'Без мяса' };
+const EXTRA = [
+  { id: 'fries', n: 'Картофель фри', w: ['150 г'], p: [890] }, { id: 'ayran', n: 'Айран', w: ['0,5 л'], p: [490] },
+  { id: 's-garlic', n: 'Чесночный соус', w: ['40 г'], p: [250] }, { id: 'mors', n: 'Облепиховый морс', w: ['0,4 л'], p: [690] },
+  { id: 's-cheese', n: 'Сырный соус', w: ['40 г'], p: [250] }, { id: 'tea', n: 'Чёрный чай', w: ['0,3 л'], p: [350] },
+  { id: 's-hot', n: 'Острый соус', w: ['40 г'], p: [250] }, { id: 'water', n: 'Вода без газа', w: ['0,5 л'], p: [300] }
+];
+const SAUCE = { own: 'Как в рецепте', garlic: 'Чесночный', cheese: 'Сырный', hot: 'Острый', none: 'Без соуса' };
+const ADD = { meat: { n: 'Двойное мясо', p: 890 }, cheese: { n: 'Сыр', p: 300 }, hal: { n: 'Халапеньо', p: 200 } };
+const SIZE = ['Стандарт', 'Большая'];
+/* Своя шаурма: img — слой на лаваше; x, y, w — куда он ложится, в % сцены; z — что поверх чего */
+const OWN = {
+  meat: { chicken: { n: 'Курица', p: 1490, img: 'g-chick', x: 50, y: 58, w: 62 }, beef: { n: 'Говядина', p: 1790, img: 'l-meat', x: 50, y: 59, w: 60 }, falafel: { n: 'Фалафель', p: 1390, img: 'g-falafel', x: 50, y: 57, w: 48 } },
+  top: { fries: { n: 'Картофель фри', p: 250, img: 'g-fries', x: 33, y: 49, w: 46, z: 2 }, tom: { n: 'Помидоры', p: 150, img: 'l-tom', x: 69, y: 49, w: 36, z: 6 }, pk: { n: 'Солёные огурцы', p: 150, img: 'l-pk', x: 29, y: 69, w: 36, z: 7 },
+    onion: { n: 'Красный лук', p: 100, img: 'l-on', x: 68, y: 71, w: 33, z: 8 }, cheese: { n: 'Сыр', p: 300, img: 'g-cheese', x: 53, y: 50, w: 36, z: 9 }, greens: { n: 'Зелень', p: 100, img: 'l-gr', x: 47, y: 43, w: 44, z: 10 } },
+  sauce: { garlic: { n: 'Чесночный', c: '#fbf4e8', d: 'M29 47C31.8 43.4 32.5 42.8 35.3 46.5C38.1 51.2 38.7 51.2 41.6 47.3C44.4 42.2 45.0 42.8 47.9 47.3C50.7 50.6 51.3 51.2 54.1 46.5C57.0 42.8 57.6 42.8 60.4 47.3C63.3 51.8 63.9 51.2 66.7 47.3C69.5 43.4 70.2 42.8 73.0 46.5' }, hot: { n: 'Острый', c: '#d8361c', d: 'M32 53.5C34.9 50.4 35.5 49.9 38.3 53.0C41.2 57.1 41.8 57.1 44.7 53.8C47.5 49.4 48.1 49.9 51.0 53.8C53.9 56.6 54.5 57.1 57.3 53.0C60.2 49.9 60.8 49.9 63.7 53.8C66.5 57.6 67.1 57.1 70.0 53.8' }, cheese: { n: 'Сырный', c: '#f7b52e', d: 'M30 40C33.1 36.8 33.8 36.2 36.8 39.5C39.9 43.8 40.6 43.8 43.7 40.3C46.7 35.6 47.4 36.2 50.5 40.3C53.6 43.2 54.3 43.8 57.3 39.5C60.4 36.2 61.1 36.2 64.2 40.3C67.2 44.4 67.9 43.8 71.0 40.3' } },
+  extraSauce: 200
+};
+const ownPrice = l => OWN.meat[l.meat].p + l.top.reduce((s, t) => s + OWN.top[t].p, 0) + Math.max(0, l.sauces.length - 1) * OWN.extraSauce;
+const ownOk = l => !!OWN.meat[l.meat] && Array.isArray(l.top) && l.top.every(t => OWN.top[t]) && Array.isArray(l.sauces) && l.sauces.every(t => OWN.sauce[t]);
+const PAY = { kaspi: 'Kaspi QR', card: 'Карта', cash: 'Наличные' };
+const KIND = { review: 'Отзыв', ask: 'Вопрос', issue: 'Проблема с заказом' };
+const FLOW = { delivery: { new: 'Принят', cook: 'Готовится', go: 'В пути', done: 'Доставлен' }, self: { new: 'Принят', cook: 'Готовится', go: 'Можно забирать', done: 'Выдан' } };
+const CREDITS = { orkunorcan: 'Orkun Orcan', bayuajiabiyu: 'Bayuaji Abiyu', yoadsh: 'Yoad Shejtman', jesiofficial: 'Jesi Jnr', drunkenchimp: 'Kashish Lamba', alexandermils: 'Alexander Mils', shoeibabhn: 'Shoeib Abolhassani', chezlelibanais: 'Chez Le Libanais', bycindys: 'Cindy Fernandez', wolfart32: 'Rodrigo Rodrigues', elcarito: 'Carlos Torres', alimentosfotogenicos: 'Alimentos Fotogénicos', mockupgraphics: 'Mockup Graphics', wilhelmgunkel: 'Wilhelm Gunkel', darkersolstice: 'Solstice Hannan', shaunmcreatives: 'Shaun Meintjes', thomascpark: 'Thomas Park', louishansel: 'Louis Hansel' };
+
+/* ===== Помощники ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const tg = n => Number(n || 0).toLocaleString('ru-RU') + '\u00a0₸';
+const photo = i => 'img/' + (i.pic || i.id);
+const M = Object.fromEntries([...MENU, ...EXTRA, { id: 'own', n: 'Своя шаурма', p: [0], w: [''], own: 1 }].map(x => [x.id, x]));
+const price = l => (l.id === 'own' ? ownPrice(l) : M[l.id].p[l.size || 0]) + (l.add || []).reduce((s, a) => s + ADD[a].p, 0);
+const about = l => { const i = M[l.id], r = [];
+  if (i.own) return [OWN.meat[l.meat].n, ...l.top.map(t => OWN.top[t].n), ...l.sauces.map(t => 'соус ' + OWN.sauce[t].n), ...(l.add || []).map(a => '+ ' + ADD[a].n)].join(', ').toLowerCase(); if (i.p.length > 1) r.push(SIZE[l.size || 0].toLowerCase()); if (l.sauce && l.sauce !== 'own') r.push(l.sauce === 'none' ? 'без соуса' : 'соус ' + SAUCE[l.sauce].toLowerCase()); (l.add || []).forEach(a => r.push('+ ' + ADD[a].n.toLowerCase())); (l.no || []).forEach(x => r.push('без ' + x)); return r.join(', '); };
+const opt = (type, name, val, label, sub, on, id) => `<label class="opt"><input type="${type}" name="${name}" value="${val}" id="${id || name + '-' + val}"${on ? ' checked' : ''}><span>${label}${sub ? `<i>${sub}</i>` : ''}</span></label>`;
+const stepper = (key, q, what) => `<span class="step"><button type="button" data-q="${key}|-1" aria-label="Меньше: ${esc(what)}">−</button><b>${q}</b><button type="button" data-q="${key}|1" aria-label="Больше: ${esc(what)}">+</button></span>`;
+const mins = () => { const d = new Date(Date.now() + 5 * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); }; // Астана: UTC+5
+const hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const when = ts => { const d = new Date(ts + 5 * 36e5), z = n => String(n).padStart(2, '0'); return `${z(d.getUTCDate())}.${z(d.getUTCMonth() + 1)}, ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}`; };
+const tel = v => { let d = v.replace(/\D/g, ''); if (!d) return ''; if (d[0] === '8') d = '7' + d.slice(1); if (d[0] !== '7' || d[1] === '0') d = '7' + d; d = d.slice(0, 11); return '+7' + [[1, 4], [4, 7], [7, 9], [9, 11]].map(([a, b]) => d.slice(a, b)).filter(Boolean).map(x => ' ' + x).join(''); };
+const waLink = text => `https://wa.me/${SHOP.phone}?text=${encodeURIComponent(text)}`;
+const soon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
+
+/* ===== Состояние: корзина и черновики переживают перезагрузку ===== */
+let S = { cart: [], form: { way: 'delivery', zone: 'right', pay: 'kaspi' }, fb: { kind: 'review' }, last: null, ui: null };
+const keep = () => { try { localStorage.setItem('kenesary4', JSON.stringify({ cart: S.cart, form: S.form, last: S.last })); } catch {} };
+
+/* ===== Движение ===== */
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen = 'IntersectionObserver' in window && !calm ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.add('on'); if (e.target.matches('.card')) setTimeout(() => e.target.classList.remove('rv', 'on'), 900); }), { rootMargin: '0px 0px -6% 0px' }) : null;
+function reveal(sel) { if (seen) $$(sel).forEach((el, n) => { el.classList.add('rv'); el.style.transitionDelay = el.matches('.card') ? (n % 4) * 70 + 'ms' : ''; seen.observe(el); }); }
+let from = null;
+addEventListener('click', e => { const b = e.target.closest?.('button'); if (b) { const q = b.getBoundingClientRect(); from = [q.left + q.width / 2, q.top + q.height / 2]; } }, true);
+function fly() {
+  if (calm || !from || !document.body.animate) return;
+  const c = $('#cart-btn').getBoundingClientRect(), d = document.createElement('i'), [x, y] = from, tx = c.left + c.width / 2, ty = c.top + c.height / 2;
+  d.className = 'fly'; document.body.append(d); from = null;
+  d.animate([{ transform: `translate(${x}px,${y}px) scale(1.4)` }, { transform: `translate(${(x + tx) / 2}px,${Math.min(y, ty) - 60}px)`, offset: .45 }, { transform: `translate(${tx}px,${ty}px) scale(.5)` }], { duration: 700, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => d.remove();
+}
+
+/* ===== Кухня: лаваш на холсте, начинки падают по кусочкам, соус льётся, лаваш заворачивается ===== */
+const BITS = {"tom":[[396,630,128,77],[132,630,128,78],[0,630,128,80],[264,630,128,78]],"onion":[[109,714,112,65],[669,714,112,60],[785,714,112,60],[553,714,112,61]],"pk":[[364,714,185,62],[522,787,185,50],[0,851,185,42],[783,419,185,90]],"greens":[[306,419,165,101],[0,537,165,89],[614,419,165,91]],"falafel":[[225,714,135,65],[475,419,135,92],[665,537,135,83],[526,537,135,84],[169,537,135,86]],"fries":[[0,0,135,150],[629,0,150,143],[152,419,150,108],[139,0,125,150],[268,0,127,150],[189,851,150,38],[783,0,150,137],[399,0,52,150]],"beef":[[0,154,143,135],[0,419,148,114],[786,293,169,115],[344,293,160,117],[584,154,122,125],[687,293,95,116],[434,154,146,127],[508,293,175,117],[147,154,149,133],[174,293,166,121],[300,154,130,130],[710,154,173,122]],"chicken":[[174,787,170,57],[0,787,170,60],[711,787,170,44],[348,787,170,51],[528,630,170,77],[455,0,170,144],[0,293,170,122]],"cheese":[[417,537,105,85],[804,537,105,81],[0,714,105,69],[811,630,105,74],[308,537,105,86],[702,630,105,75]]};
+/* сколько кусочков, что поверх чего, смещение от середины начинки, разброс поворота */
+const HOW = { fries: [16, 2, -18, 40], beef: [13, 4, 0, 30], chicken: [10, 4, 0, 28], falafel: [6, 4, 0, 20], tom: [6, 6, -14, 22], pk: [6, 7, 30, 22], onion: [7, 8, 14, 18], cheese: [15, 9, -4, 60], greens: [6, 10, -34, 45] };
+const SAUCY = { garlic: ['#f7efe0', '#d5c5a8', 0, 0], hot: ['#d93a1d', '#93200e', 40, 2.1], cheese: ['#f6b42c', '#bf7d10', -42, 4.2] };
+const art = src => { const i = new Image(); i.src = src; return i.decode().then(() => i, () => i); };
+let pantry;
+const stock = () => pantry ||= Promise.all(['g-lav', 'bits', 'done-meat', 'done-veg'].map(n => art(`img/${n}.webp`))).then(([lav, atlas, meat, veg]) => {
+  const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const bits = {};
+  for (const [kind, list] of Object.entries(BITS)) bits[kind] = list.map(([x, y, w, h]) => {
+    // мягкая тень по форме кусочка: силуэт, уменьшенный и растянутый обратно
+    const sil = sheet(w, h), s = sil.getContext('2d'); s.drawImage(atlas, x, y, w, h, 0, 0, w, h); s.globalCompositeOperation = 'source-in'; s.fillStyle = '#2a0d04'; s.fillRect(0, 0, w, h);
+    const low = sheet((w >> 3) + 4, (h >> 3) + 4), l = low.getContext('2d'); l.drawImage(sil, 2, 2, w >> 3, h >> 3);
+    return { x, y, w, h, low };
+  });
+  return { lav, atlas, bits, meat, veg, sheet };
+});
+const seeded = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
+const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ease = v => v < .5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2;
+
+function Kitchen(host) {
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'); host.append(cv);
+  let P, bits = [], sauces = [], raf = 0, wrap = { from: 0, to: 0, t0: 0, ms: 1 }, lay = 0, snap = null, job = 0, photo = null;
+  const now = () => performance.now();
+  const size = () => { const w = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); if (!w) return; cv.width = Math.round(w * d); cv.height = Math.round(w * d / 1.3); snap = null; paint(); };
+  const scaled = c => { c.setTransform(cv.width / 1000, 0, 0, cv.width / 1000, 0, 0); c.imageSmoothingQuality = 'high'; };
+  const run = () => { raf ||= requestAnimationFrame(tick); };
+  function tick() { raf = 0; const t = now(); paint(); if (bits.some(b => t < b.t0 + b.ms + 300 || (b.out && t < b.out + 360)) || sauces.some(s => t < s.t0 + s.ms + 100 || s.out) || t < wrap.t0 + wrap.ms + 50 || t < lay + 800) run(); }
+
+  function lavash(c, t) {
+    const p = calm ? 1 : ease(clamp((t - lay) / 650)), k = .86 + .14 * p;
+    c.save(); c.globalAlpha = p; c.translate(500, 480); c.scale(k, k); c.rotate((p - 1) * .18);
+    // тень строго по краю лаваша, чтобы не обрезалась границей холста
+    for (let i = 5; i > 0; i--) { c.fillStyle = '#14030614'; c.beginPath(); c.ellipse(0, 6 + i * 2, 468 + i * 7, 262 + i * 4, 0, 0, 7); c.fill(); }
+    c.drawImage(P.lav, -500, -291, 1000, 580); c.restore();
+  }
+  function piece(c, b, t) {
+    const m = P.bits[b.kind][b.n]; let x = b.x, y = b.y, r = b.r, sx = 1, sy = 1, a = 1, near = 1;
+    const e = (t - b.t0) / b.ms;
+    if (e < 0) return;
+    if (e < 1) { const q = e * e; near = q; y -= b.high * (1 - q); x += b.drift * (1 - e); r += b.spin * (1 - e); sx = sy = 1 + .22 * (1 - q); a = clamp(e * 5); }
+    else { const q = clamp((t - b.t0 - b.ms) / 260), hop = Math.sin(Math.PI * q) * (1 - q); y -= hop * 22; r += hop * b.spin * .12; sx = 1 + hop * .16; sy = 1 - hop * .2; }
+    if (b.out) { const q = clamp((t - b.out) / 340); y -= 190 * q * q; a *= 1 - q; near *= 1 - q; }
+    const w = m.w, h = m.h;
+    c.save(); c.globalAlpha = .62 * near * a; c.translate(b.x + 5, b.y + 11); c.rotate(r); const grow = 1.5 - .5 * near; c.scale(grow, grow);
+    c.drawImage(m.low, -w / 2 - 16, -h / 2 - 16, m.low.width * 8, m.low.height * 8); c.restore();
+    c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(sx, sy); c.rotate(r); c.drawImage(P.atlas, m.x, m.y, w, h, -w / 2, -h / 2, w, h); c.restore();
+  }
+  function sauce(c, s, t) {
+    const e = calm ? 1 : clamp((t - s.t0) / s.ms); if (t < s.t0) return;
+    const a = s.out ? 1 - clamp((t - s.out) / 300) : 1, n = Math.max(2, Math.round(e * (s.pts.length - 1)) + 1), pts = s.pts.slice(0, n);
+    const line = (dx, dy, color, width) => { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0] + dx, p[1] + dy)); c.stroke(); };
+    const thick = (dx, dy, color, k) => { c.strokeStyle = color; for (let i = 1; i < pts.length; i++) { c.lineWidth = pts[i][2] * k; c.beginPath(); c.moveTo(pts[i - 1][0] + dx, pts[i - 1][1] + dy); c.lineTo(pts[i][0] + dx, pts[i][1] + dy); c.stroke(); } };
+    c.save(); c.globalAlpha = a; c.lineCap = c.lineJoin = 'round';
+    line(3, 9, '#2a070055', 17); thick(0, 2, s.dark, 1.06); thick(0, -1, s.main, .86); line(-2, -4, '#ffffff70', 3.4);
+    for (const p of [pts[0], ...(e >= 1 ? [pts[n - 1]] : [])]) { c.fillStyle = s.main; c.beginPath(); c.ellipse(p[0], p[1], 12, 9, 0, 0, 7); c.fill(); }
+    if (e < 1) { // струйка из бутылки
+      const [x, y, w] = pts[n - 1], top = y - 330, sway = Math.sin(t / 90) * 5;
+      const flow = c.createLinearGradient(0, top, 0, y); flow.addColorStop(0, s.main + '00'); flow.addColorStop(.35, s.main);
+      c.fillStyle = flow; c.beginPath(); c.moveTo(x - 4 + sway, top); c.quadraticCurveTo(x - 3, y - 120, x - w * .4, y); c.lineTo(x + w * .4, y); c.quadraticCurveTo(x + 3, y - 120, x + 4 + sway, top); c.fill();
+      c.fillStyle = s.main; c.beginPath(); c.ellipse(x, y, w * .8, w * .55, 0, 0, 7); c.fill();
+    }
+    c.restore();
+  }
+  function flat(c, t) {
+    lavash(c, t);
+    const air = b => (t < b.t0 + b.ms || b.out ? 100 : 0) + b.z;
+    for (const b of [...bits].sort((m, n) => air(m) - air(n) || m.y - n.y)) piece(c, b, t);
+    for (const s of sauces) sauce(c, s, t);
+  }
+  /* скрутка: ближний край лаваша катится от себя и накрывает начинку */
+  function paint() {
+    if (!P || !cv.width) return;
+    const t = now(), u = clamp((t - wrap.t0) / wrap.ms), w = wrap.from + (wrap.to - wrap.from) * u;
+    scaled(g); g.clearRect(0, 0, 1000, 790);
+    if (w <= 0) { snap = null; return flat(g, t); }
+    if (!snap) { snap = P.sheet(cv.width, cv.height); const s = snap.getContext('2d'); scaled(s); flat(s, t); }
+    const k = ease(clamp(w / (photo ? .76 : 1))), done = photo ? ease(clamp((w - .72) / .28)) : 0;
+    if (done < 1) {
+      const edge = 752 - 322 * k, r = 14 + 82 * Math.sqrt(k), chord = 495 * Math.sqrt(Math.max(.08, 1 - ((edge - 479) / 290) ** 2)), half = chord + (330 - chord) * clamp((k - .45) / .55);
+      g.save(); g.globalAlpha = 1 - done;
+      g.save(); g.beginPath(); g.rect(-10, 0, 1020, edge); g.clip(); g.globalAlpha *= 1 - clamp((k - .72) / .28); g.drawImage(snap, 0, 0, 1000, cv.height * 1000 / cv.width); g.restore();
+      tube(g, 500, edge - r * .25, half, r, k);
+      g.restore();
+    }
+    if (done > 0) {
+      const img = P[photo], k2 = Math.min(820 / img.width, 440 / img.height) * (.9 + .1 * done), iw = img.width * k2, ih = img.height * k2;
+      g.save(); g.globalAlpha = done; g.fillStyle = '#1403061c'; for (let i = 4; i > 0; i--) { g.beginPath(); g.ellipse(505, 455 + ih * .34, iw * .36 + i * 9, 26 + i * 5, 0, 0, 7); g.fill(); }
+      g.drawImage(img, 500 - iw / 2, 455 - ih / 2, iw, ih); g.restore();
+    }
+  }
+  function tube(c, x, y, half, r, turn) {
+    const cap = r * .42, body = () => { c.beginPath(); c.moveTo(-half + cap, -r); c.quadraticCurveTo(0, -r * 1.16, half - cap, -r); c.ellipse(half - cap, 0, cap, r, 0, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(0, r * 1.12, -half + cap, r); c.ellipse(-half + cap, 0, cap, r, 0, Math.PI / 2, Math.PI * 1.5); c.closePath(); };
+    c.save(); c.translate(x, y); c.rotate(-.04 * turn);
+    for (let i = 5; i > 0; i--) { c.fillStyle = '#2a080318'; c.beginPath(); c.ellipse(0, r * .78 + i * 3, half + i * 5, r * .34 + i * 4, 0, 0, 7); c.fill(); }
+    c.save(); body(); c.clip();
+    // поверхность прокручивается вместе с поворотом рулета
+    const step = r * 3.4, shift = (turn * 900) % step;
+    for (let yy = -r * 1.3 - shift; yy < r * 1.3; yy += step) c.drawImage(P.lav, 120, 90, 860, 450, -half - 10, yy, half * 2 + 20, step + 2);
+    const lit = c.createLinearGradient(0, -r * 1.1, 0, r * 1.1); lit.addColorStop(0, '#7a3f0c66'); lit.addColorStop(.24, '#fff6d25e'); lit.addColorStop(.55, '#ffffff00'); lit.addColorStop(.82, '#8a48106e'); lit.addColorStop(1, '#3a1500d0'); c.fillStyle = lit; c.fillRect(-half - 20, -r * 1.3, half * 2 + 40, r * 2.6);
+    const lip = r - ((turn * 640) % (r * 2)); c.lineCap = 'round';
+    for (const [dy, wd, col] of [[5, 7, '#6b350b55'], [0, 4, '#fff1c8c0']]) { c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.moveTo(-half + cap, lip + dy + 6); c.bezierCurveTo(-half * .4, lip + dy - 9, half * .3, lip + dy + 12, half - cap, lip + dy - 4); c.stroke(); }
+    c.restore();
+    for (const side of [-1, 1]) { c.save(); c.translate(side * (half - cap), 0); c.strokeStyle = '#a8671f88'; c.lineWidth = 3; for (const q of [.74, .44]) { c.beginPath(); c.ellipse(0, 0, cap * q, r * q, 0, side < 0 ? 1.7 : -1.4, side < 0 ? 5.2 : 2.1); c.stroke(); } c.restore(); }
+    c.restore();
+  }
+  function add(key, spec, t0, gap) {
+    const rnd = seeded(key);
+    if (spec.sauce) {
+      const [main, dark, dy, phase] = SAUCY[spec.sauce], pts = [];
+      for (let i = 0; i <= 90; i++) { const q = i / 90, edge = Math.sin(Math.PI * q) * .35 + .65; pts.push([262 + 476 * q + Math.sin(q * 37 + phase) * 7, 470 + dy + Math.sin(q * 4.3 * 2 * Math.PI + phase + Math.sin(q * 7 + phase) * .7) * (34 + 9 * Math.sin(q * 11 + phase * 2)) * edge + Math.sin(q * 23 + phase * 3) * 4, 15 + Math.sin(q * 19 + phase) * 4 + rnd() * 1.6]); }
+      sauces.push({ key, main, dark, pts, t0, ms: calm ? 0 : 950 }); return t0 + 950;
+    }
+    const [count, z, dy, turn] = HOW[spec.kind], n = spec.count || count, order = [...Array(n).keys()].sort(() => rnd() - .5);
+    let end = t0;
+    for (let i = 0; i < n; i++) {
+      const q = (order[i] + .5) / n * 2 - 1, x = 500 + q * 270 + (rnd() - .5) * 60, y = 468 + dy + (spec.dy || 0) + (rnd() - .5) * 115 * Math.sqrt(1 - q * q * .6);
+      const t = t0 + i * gap, ms = calm ? 1 : 470 + rnd() * 160;
+      bits.push({ key, kind: spec.kind, n: Math.floor(rnd() * P.bits[spec.kind].length), x, y, r: (rnd() - .5) * turn * Math.PI / 90, z: spec.z || z, t0: calm ? 0 : t, ms, high: 280 + rnd() * 150, drift: (rnd() - .5) * 110, spin: (rnd() - .5) * 2.4 });
+      end = t + ms + 200;
+    }
+    return end;
+  }
+  const api = {
+    /* что должно лежать на лаваше: новое падает, лишнее поднимается; возвращает, через сколько всё уляжется */
+    async set(list, { gap = 34, pause = 120, start = 0 } = {}) {
+      const mine = ++job; P = await stock(); if (mine !== job) return 0;
+      if (!cv.width) size();
+      const t = now(), want = new Set(list.map(x => x.key));
+      wrap = { from: 0, to: 0, t0: 0, ms: 1 }; snap = null;
+      for (const s of [...bits, ...sauces]) if (!want.has(s.key)) s.out ||= t;
+      if (calm) { bits = bits.filter(b => !b.out); sauces = sauces.filter(s => !s.out); }
+      else setTimeout(() => { const n = now(); bits = bits.filter(b => !b.out || n < b.out + 340); sauces = sauces.filter(s => !s.out || n < s.out + 300); run(); }, 380);
+      let at = t + start;
+      for (const x of list) { if ([...bits, ...sauces].some(b => b.key === x.key && !b.out)) continue; at = add(x.key, x, at, gap) - (x.sauce ? 0 : 260) + pause; }
+      run(); return calm ? 0 : Math.max(0, at - t);
+    },
+    async clear() { ++job; P = await stock(); bits = []; sauces = []; wrap = { from: 0, to: 0, t0: 0, ms: 1 }; snap = null; lay = now(); if (!cv.width) size(); run(); },
+    fold(to, ms, show) { if (calm) return; if (show !== undefined) photo = show; const u = clamp((now() - wrap.t0) / wrap.ms); wrap = { from: wrap.from + (wrap.to - wrap.from) * u, to, t0: now(), ms }; run(); }
+  };
+  new ResizeObserver(size).observe(cv);
+  return api;
+}
+const later = ms => new Promise(r => setTimeout(r, ms));
+const layers = l => {
+  const r = [{ key: 'm-' + l.meat, kind: l.meat }];
+  if (l.add?.includes('meat')) r.push({ key: 'm2-' + l.meat, kind: l.meat, count: Math.round(HOW[l.meat][0] * .6), dy: -26, z: 5 });
+  l.top.forEach(k => r.push({ key: k, kind: k }));
+  r.sort((a, b) => (a.z || HOW[a.kind][1]) - (b.z || HOW[b.kind][1]));
+  return r.concat(l.sauces.map(k => ({ key: 's-' + k, sauce: k })));
+};
+
+/* ===== Начало страницы ===== */
+const TOSS = { meat: 'beef', top: ['tom', 'pk', 'onion', 'greens'], sauces: ['garlic'] };
+let tossRun = 0, board;
+async function toss() {
+  if (calm || !document.body.animate) return;
+  const dish = $('#dish'), stage = $('#toss'), run = ++tossRun;
+  $('#again').hidden = true; stage.getAnimations().forEach(a => a.cancel()); dish.classList.add('playing');
+  board ||= Kitchen(stage);
+  await board.clear(); if (run !== tossRun) return;
+  const took = await board.set(layers(TOSS), { start: 600, gap: 62, pause: 240 });
+  await later(took + 500); if (run !== tossRun) return;
+  board.fold(1, 1800, null);
+  await later(2250); if (run !== tossRun) return;
+  await stage.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '1.08' }], { duration: 420, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+  if (run !== tossRun) return;
+  dish.classList.remove('playing'); $('#again').hidden = false;
+}
+$('#again').onclick = toss;
+
+/* ===== Своя шаурма ===== */
+const mine = { meat: 'chicken', top: ['tom', 'pk'], sauces: ['garlic'], add: [], q: 1 };
+let mineEdit = null, shown = false, was = 0;
+const tile = (type, name, val, label, sub, pic, on, off) => `<label class="tile"><input type="${type}" name="${name}" value="${val}"${on ? ' checked' : ''}${off ? ' disabled' : ''}>${pic}<span>${label}</span><small>${sub}</small></label>`;
+const thumb = x => `<img src="img/${x.img}.webp" alt="" loading="lazy">`;
+function drawPick() {
+  const veg = mine.meat === 'falafel';
+  $('#pick').innerHTML = `<fieldset><legend>Мясо или фалафель</legend><div class="tiles">${Object.entries(OWN.meat).map(([k, x]) => tile('radio', 'meat', k, x.n, tg(x.p), thumb(x), mine.meat === k)).join('')}</div></fieldset>
+    <fieldset><legend>Начинки</legend><div class="tiles four">${Object.entries(OWN.top).map(([k, x]) => tile('checkbox', 'top', k, x.n, '+ ' + tg(x.p), thumb(x), mine.top.includes(k))).join('')}${tile('checkbox', 'add', 'meat', 'Двойное мясо', '+ ' + tg(ADD.meat.p), thumb(OWN.meat[veg ? 'beef' : mine.meat]), mine.add.includes('meat'), veg)}</div></fieldset>
+    <fieldset><legend>Соус<i>первый бесплатно, каждый следующий + ${tg(OWN.extraSauce)}</i></legend><div class="tiles">${Object.entries(OWN.sauce).map(([k, x]) => tile('checkbox', 'sauces', k, x.n, '', `<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M6 17C11 5 17 5 21 15S31 26 36 15S48 4 54 14" fill="none" stroke="${x.c}" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 1px 1px #0008)"/></svg>`, mine.sauces.includes(k))).join('')}</div></fieldset>
+    <div class="total"><p id="my-list"></p><div><b id="my-sum" aria-live="polite"></b><button class="txtbtn" type="button" id="my-mix">Выбрать за меня</button><button class="btn" id="my-go"></button></div></div>`;
+  sumMine();
+}
+function sumMine() {
+  const to = price({ id: 'own', ...mine }), el = $('#my-sum'), a = was || to, t0 = performance.now(); was = to;
+  $('#my-list').textContent = 'В лаваше: ' + about({ id: 'own', ...mine });
+  $('#my-go').textContent = mineEdit ? 'Сохранить' : 'В корзину';
+  if (calm || a === to) return el.textContent = tg(to);
+  const step = t => { if (was !== to) return; const k = Math.max(0, Math.min(1, (t - t0) / 350)); el.textContent = tg(Math.round((a + (to - a) * k) / 10) * 10); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+let meal, wrapping = 0;
+function plate(gap) { if (!shown) return; wrapping++; meal ||= Kitchen($('#mine')); meal.set(layers(mine), { gap }); }
+/* положили в корзину: лаваш заворачивается, потом снова раскрывается */
+async function wrapUp() { if (calm || !meal) return; const run = ++wrapping; meal.fold(1, 2200, mine.meat === 'falafel' ? 'veg' : 'meat'); await later(3400); if (run === wrapping) meal.fold(0, 1000); }
+$('#pick').addEventListener('change', e => {
+  const el = e.target;
+  if (el.name === 'meat') { mine.meat = el.value; if (el.value === 'falafel') mine.add = []; }
+  else mine[el.name] = [...$$(`#pick [name="${el.name}"]:checked`)].map(x => x.value);
+  const name = el.name, val = el.value; drawPick(); $(`#pick [name="${name}"][value="${val}"]`).focus({ preventScroll: true }); plate();
+});
+$('#pick').addEventListener('click', e => {
+  if (e.target.id !== 'my-mix') return;
+  const some = (o, n) => Object.keys(o).sort(() => Math.random() - .5).slice(0, n);
+  Object.assign(mine, { meat: some(OWN.meat, 1)[0], top: some(OWN.top, 2 + Math.floor(Math.random() * 3)), sauces: some(OWN.sauce, 1), add: [] });
+  drawPick(); plate(34); $('#my-mix').focus({ preventScroll: true });
+});
+$('#pick').addEventListener('submit', e => {
+  e.preventDefault(); const l = { id: 'own', ...structuredClone(mine) }; let at;
+  if (mineEdit) { at = S.cart.findIndex(x => x.k === mineEdit); if (at < 0) at = undefined; else S.cart.splice(at, 1); mineEdit = null; }
+  put(l, at); sumMine(); wrapUp();
+});
+function editOwn(l) {
+  Object.assign(mine, { meat: l.meat, top: [...l.top], sauces: [...l.sauces], add: [...(l.add || [])], q: l.q }); mineEdit = l.k; shown = true; drawPick(); plate(34);
+  $('#build').scrollIntoView();
+}
+drawPick();
+if (seen) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); shown = true; plate(55); } }, { threshold: .45 }).observe($('#mine'));
+else shown = true;
+meal = Kitchen($('#mine')); meal.set(seen ? [] : layers(mine));
+toss();
+
+/* ===== Меню ===== */
+const chipRow = (o, cur) => Object.entries(o).map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${k === cur}">${n}</button>`).join('');
+let fill = 'all';
+function drawMenu() {
+  $('#chips').innerHTML = chipRow(FILL, fill);
+  $('#list').classList.toggle('flat', fill !== 'all');
+  $('#list').innerHTML = Object.entries(GROUPS).map(([g, name]) => {
+    const items = MENU.filter(i => i.g === g && (fill === 'all' || i.f === fill));
+    return items.length ? `<h3>${name}</h3><div class="grid ${fill === 'all' ? g : ''}">${items.map(i => `<article class="card ${i.c || ''}">
+      <button class="ph" type="button" tabindex="-1" data-open="${i.id}"><img src="${photo(i)}-s.webp" srcset="${photo(i)}-s.webp 640w, ${photo(i)}.webp 1200w" sizes="${i.c ? '(max-width:860px) 100vw, 620px' : '(max-width:860px) 50vw, 300px'}" loading="lazy" alt="${i.alt}"></button>
+      <h4>${i.n}</h4><p>${i.d}</p><div class="buy"><b>${i.p.length > 1 ? 'от ' : ''}${tg(i.p[0])}</b><button class="btn" type="button" data-open="${i.id}" data-card="${i.id}"></button></div></article>`).join('')}</div>` : '';
+  }).join('');
+  marks();
+  reveal('#list .card');
+}
+function marks() { // сколько уже в корзине
+  $$('[data-card]').forEach(b => { const q = S.cart.filter(l => l.id === b.dataset.card).reduce((s, l) => s + l.q, 0); b.textContent = q ? 'В корзине: ' + q : 'Выбрать'; b.classList.toggle('in', !!q); b.setAttribute('aria-label', M[b.dataset.card].n + (q ? ', в корзине: ' + q : ': выбрать')); });
+  $('#extras').innerHTML = EXTRA.map(i => { const l = S.cart.find(x => x.id === i.id); return `<li><span>${i.n}<i>${i.w[0]}</i></span><b>${tg(i.p[0])}</b>${l ? stepper(l.k, l.q, i.n) : `<button class="plus" type="button" data-add="${i.id}" aria-label="Добавить: ${i.n}">+</button>`}</li>`; }).join('');
+}
+$('#chips').onclick = e => { const v = e.target.dataset.v; if (v) { fill = v; drawMenu(); } };
+
+/* ===== Карточка блюда ===== */
+let ed = null;
+function openSheet(id, line) {
+  const i = M[id], l = line || { size: 0, sauce: 'own', add: [], no: [], q: 1 };
+  ed = { id, k: line?.k, q: l.q };
+  $('#sheet-form').innerHTML = `<div class="pic"><img src="${photo(i)}.webp" alt="${i.alt}"></div><div class="body"><div class="in">
+    <div class="hd"><div><h3 id="sh-name">${i.n}</h3><p>${i.d}</p></div><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+    ${i.p.length > 1 ? `<fieldset><legend>Размер</legend><div class="opts eq">${i.p.map((p, n) => opt('radio', 'size', n, SIZE[n], `${i.w[n]} г, ${tg(p)}`, l.size == n)).join('')}</div></fieldset>` : `<p class="fine">Вес порции ${i.w[0]} г</p>`}
+    ${i.plain ? '' : `<fieldset><legend>Соус</legend><div class="opts">${Object.entries(SAUCE).map(([k, n]) => opt('radio', 'sauce', k, n, '', l.sauce === k)).join('')}</div></fieldset>
+    <fieldset><legend>Добавить</legend><div class="opts">${Object.entries(ADD).filter(([k]) => k !== 'meat' || i.f !== 'veg').map(([k, a]) => opt('checkbox', 'add', k, a.n, '+ ' + tg(a.p), l.add.includes(k))).join('')}</div></fieldset>`}
+    ${i.no.length ? `<fieldset><legend>Убрать</legend><div class="opts">${i.no.map((x, n) => opt('checkbox', 'no', x, 'Без ' + x, '', l.no.includes(x), 'no-' + n)).join('')}</div></fieldset>` : ''}
+    </div><div class="bar"><span class="step"><button type="button" data-n="-1" aria-label="Меньше">−</button><b id="sh-q">${l.q}</b><button type="button" data-n="1" aria-label="Больше">+</button></span><button class="btn" id="sh-go"></button></div></div>`;
+  sheetSum(); if (!$('#sheet').open) $('#sheet').showModal(); $('#sheet .in').scrollTop = 0;
+}
+const sheetLine = () => { const f = new FormData($('#sheet-form')); return { id: ed.id, size: +(f.get('size') || 0), sauce: f.get('sauce') || 'own', add: f.getAll('add'), no: f.getAll('no'), q: ed.q }; };
+function sheetSum() { $('#sh-q').textContent = ed.q; $('#sh-go').textContent = (ed.k ? 'Сохранить, ' : 'В корзину, ') + tg(price(sheetLine()) * ed.q); }
+$('#sheet-form').addEventListener('change', sheetSum);
+$('#sheet-form').addEventListener('click', e => { const n = +e.target.dataset.n; if (n) { ed.q = Math.min(30, Math.max(1, ed.q + n)); sheetSum(); } });
+$('#sheet-form').addEventListener('submit', e => { e.preventDefault(); const l = sheetLine(); let at; if (ed.k) { at = S.cart.findIndex(x => x.k === ed.k); if (at < 0) at = undefined; else S.cart.splice(at, 1); } put(l, at); $('#sheet').close(); });
+
+/* ===== Корзина ===== */
+let undo = null, busy = false;
+const goods = () => S.cart.reduce((s, l) => s + price(l) * l.q, 0);
+const fee = () => S.form.way === 'self' || goods() >= SHOP.free ? 0 : SHOP.zones[S.form.zone].fee;
+function put(l, at = S.cart.length) { l.k = [l.id, l.size || 0, l.sauce || '', l.meat || '', ...(l.top || []), ...(l.sauces || []), ...(l.add || []), ...(l.no || [])].join('.').replace(/\s/g, '_'); const same = S.cart.find(x => x.k === l.k); if (same) same.q = Math.min(30, same.q + l.q); else S.cart.splice(at, 0, l); undo = null; drawCart(); fly(); const b = $('#cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+function qty(k, n) { const at = S.cart.findIndex(l => l.k === k), l = S.cart[at]; if (!l) return; l.q = Math.min(30, l.q + n); if (l.q < 1) { S.cart.splice(at, 1); undo = { l: { ...l, q: 1 }, at }; } drawCart(); }
+function drawCart() {
+  const n = S.cart.reduce((s, l) => s + l.q, 0), g = goods(), b = $('#cart-btn');
+  b.dataset.n = n; b.querySelector('span').textContent = n ? tg(g) : 'Корзина'; b.querySelector('i').textContent = n; b.setAttribute('aria-label', n ? `Корзина: ${n} шт. на ${tg(g)}` : 'Корзина пуста');
+  marks(); keep();
+  const back = undo ? `<p>«${M[undo.l.id].n}» убрали из корзины. <button class="txtbtn" type="button" data-undo>Вернуть</button></p>` : '';
+  if (!n) { $('#cart-in').innerHTML = back + '<div class="empty"><h3>Здесь пока пусто</h3><p>Выберите шаурму в меню: размер, соус и добавки можно настроить под себя.</p></div>'; $('#cart-bar').innerHTML = '<button class="btn" type="button" data-close>Перейти к меню</button>'; return; }
+  const left = SHOP.free - g, more = EXTRA.filter(x => ['fries', 's-garlic', 'ayran'].includes(x.id) && !S.cart.some(l => l.id === x.id));
+  $('#cart-in').innerHTML = S.cart.map(l => { const i = M[l.id], pic = MENU.includes(i) || i.own; return `<div class="line${pic ? '' : ' nopic'}">${pic ? `<img src="${i.own ? 'img/g-lav.webp' : photo(i) + '-s.webp'}"${i.own ? ' style="object-fit:contain"' : ''} alt="">` : ''}<div><b>${i.n}</b><p>${esc(about(l)) || (i.plain || !pic ? i.w[0] + (pic ? ' г' : '') : 'как в рецепте')}</p></div><b>${tg(price(l) * l.q)}</b><div class="ctl">${stepper(l.k, l.q, i.n)}${pic && !i.plain ? `<button class="txtbtn" type="button" data-edit="${l.k}">Изменить</button>` : ''}</div></div>`; }).join('') + back
+    + `<div class="free">${left > 0 ? `Ещё ${tg(left)}, и доставка бесплатная` : 'Доставка бесплатная'}<div><i style="width:${Math.min(100, g / SHOP.free * 100)}%"></i></div></div>`
+    + (more.length ? `<div><b>Добавить к заказу</b><ul class="more">${more.map(x => `<li><span>${x.n}</span><b>${tg(x.p[0])}</b><button class="plus" type="button" data-add="${x.id}" aria-label="Добавить: ${x.n}">+</button></li>`).join('')}</ul></div>` : '');
+  $('#cart-bar').innerHTML = `<div class="sum"><div class="all"><span>Сумма</span><span>${tg(g)}</span></div></div><button class="btn" type="button" data-step="form">Оформить заказ</button>`;
+  drawSum();
+}
+function drawSum() { const g = goods(), d = fee(); $('#f-sum').innerHTML = `<div><span>Заказ</span><span>${tg(g)}</span></div><div><span>${S.form.way === 'self' ? 'Самовывоз' : 'Доставка'}</span><span>${d ? tg(d) : 'бесплатно'}</span></div><div class="all"><span>Итого</span><span>${tg(g + d)}</span></div>`; if (!busy) $('#o-send').textContent = 'Заказать за ' + tg(g + d); }
+
+/* ===== Шаги: корзина, оформление, готово ===== */
+const TITLE = { cart: 'Корзина', form: 'Оформление', done: 'Ваш заказ' };
+function show(step) { S.ui = step; for (const s of ['cart', 'form', 'done']) $('#s-' + s).hidden = s !== step; $('#ct').textContent = TITLE[step]; const was = $('#cart').open; if (step === 'form') { times(); syncForm(); } if (step === 'done') drawDone(); if (was) $('#ct').focus({ preventScroll: true }); else $('#cart').showModal(); $('#s-' + step + ' .in').scrollTop = 0; chip(); }
+function times() {
+  const m = mins(), o = SHOP.open * 60, c = SHOP.close * 60, wait = S.form.way === 'self' ? 20 : 60, r = [], sel = $('#o-time');
+  if (m >= o && m + 20 <= c) r.push('Как можно скорее');
+  for (let t = Math.ceil((Math.max(m, o) + wait) / 30) * 30; t <= c; t += 30) r.push('Сегодня к ' + hm(t));
+  if (r.length < 5) for (let t = o + wait + (60 - wait) % 30; t <= c; t += 30) r.push('Завтра к ' + hm(t));
+  sel.innerHTML = r.map(x => `<option>${x}</option>`).join(''); if (r.includes(S.form.time)) sel.value = S.form.time; S.form.time = sel.value;
+}
+function syncForm() { const f = S.form; $('#f-addr').hidden = f.way === 'self'; $('#f-change').hidden = f.pay !== 'cash'; drawSum(); }
+function fillForm(form, data) { for (const el of form.elements) { if (!el.name || el.name === 'time') continue; const v = data[el.name]; if (/radio|checkbox/.test(el.type)) el.checked = v === el.value; else el.value = v || ''; } }
+function readForm(form, data) { const f = new FormData(form); for (const el of form.elements) if (el.name) data[el.name] = f.get(el.name) || ''; }
+const bad = (el, msg) => { const e = el.closest('.f').querySelector('.err'); e.textContent = msg || ''; msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return msg ? el : null; };
+const phoneOk = v => v.replace(/\D/g, '').length === 11;
+for (const id of ['#o-phone', '#b-phone']) $(id).addEventListener('input', e => { if (!e.inputType?.startsWith('delete') && e.target.selectionStart === e.target.value.length) e.target.value = tel(e.target.value); });
+$('#s-form').addEventListener('input', e => { readForm($('#s-form'), S.form); if (e.target.closest('.f')?.querySelector('.err')) bad(e.target); if (e.target.name === 'way') times(); syncForm(); keep(); });
+const lineText = o => o.items.map(i => `${i.q} × ${i.n}${i.about ? ', ' + i.about : ''}: ${tg(i.sum)}`).join('\n');
+const addrText = o => o.way === 'self' ? 'Самовывоз, Кенесары, 4' : [o.street, o.flat && 'кв. ' + o.flat, o.entr && 'подъезд ' + o.entr, o.floor && 'этаж ' + o.floor].filter(Boolean).join(', ') + ` (${(SHOP.zones[o.zone]?.n || '').toLowerCase()})`;
+const payText = o => PAY[o.pay] + (o.pay === 'cash' && o.change ? ', сдача с ' + tg(String(o.change).replace(/\D/g, '')) : '');
+const orderText = o => [`Заказ № ${o.no} с сайта`, lineText(o), o.way === 'self' ? '' : 'Доставка: ' + (o.fee ? tg(o.fee) : 'бесплатно'), 'Итого: ' + tg(o.total), '', addrText(o), 'Когда: ' + o.time, `${o.name}, ${o.phone}${o.nocall ? ' (не звонить, написать в WhatsApp)' : ''}`, 'Оплата: ' + payText(o), o.note && 'Комментарий: ' + o.note].filter((x, i) => x || i === 4).join('\n');
+$('#s-form').addEventListener('submit', async e => {
+  e.preventDefault(); if (busy || !S.cart.length) return; readForm($('#s-form'), S.form); const f = S.form;
+  const wrong = [f.way === 'delivery' && !f.street.trim() ? bad($('#o-street'), 'Укажите улицу и дом') : bad($('#o-street')), bad($('#o-name'), f.name.trim() ? '' : 'Напишите, как вас зовут'), bad($('#o-phone'), phoneOk(f.phone) ? '' : 'Нужны все 11 цифр номера')].filter(Boolean);
+  if (wrong.length) return wrong[0].focus();
+  busy = true; const btn = $('#o-send'); btn.disabled = true; btn.textContent = 'Отправляем…';
+  const ts = Date.now(), d = new Date(ts + 5 * 36e5), g = goods(), pay = fee();
+  const o = { no: d.getUTCDate() + '-' + String(100 + Math.floor(Math.random() * 900)), ts, status: 'new', way: f.way, zone: f.zone, street: f.way === 'self' ? '' : f.street.trim(), flat: f.way === 'self' ? '' : f.flat, entr: f.way === 'self' ? '' : f.entr, floor: f.way === 'self' ? '' : f.floor, time: f.time.replace(/^(Сегодня|Завтра)/, w => when(ts + (w === 'Завтра' ? 864e5 : 0)).split(',')[0]), name: f.name.trim(), phone: f.phone, nocall: !!f.nocall, pay: f.pay, change: f.pay === 'cash' ? f.change : '', note: f.note.trim(), items: S.cart.map(l => ({ n: M[l.id].n, about: about(l), q: l.q, sum: price(l) * l.q })), goods: g, fee: pay, total: g + pay };
+  const id = ts.toString(36) + Math.random().toString(36).slice(2, 6), ok = await store('orders', id, o);
+  S.last = { id, o, ok, cart: S.cart }; S.cart = []; S.form.note = ''; $('#o-note').value = ''; undo = null;
+  busy = false; btn.disabled = false; drawCart(); show('done'); watch();
+});
+function drawDone() {
+  const L = S.last; if (!L) return; const o = L.o, flow = FLOW[o.way], keys = Object.keys(flow), at = keys.indexOf(o.status);
+  const sum = `<div class="sum">${o.items.map(i => `<div><span>${i.q} × ${esc(i.n)}${i.about ? `<br><small class="fine">${esc(i.about)}</small>` : ''}</span><span>${tg(i.sum)}</span></div>`).join('')}<div><span>${o.way === 'self' ? 'Самовывоз' : 'Доставка'}</span><span>${o.fee ? tg(o.fee) : 'бесплатно'}</span></div><div class="all"><span>Итого</span><span>${tg(o.total)}</span></div></div><p>${esc(addrText(o))}<br>${esc(o.time)}<br>${esc(payText(o))}</p>`;
+  if (L.ok) {
+    $('#done-in').innerHTML = `<h3>${o.status === 'cancel' ? `Заказ № ${o.no} отменён` : `Заказ № ${o.no}: ${flow[o.status].toLowerCase()}`}</h3>${o.status === 'cancel' ? '' : `<ul class="track">${keys.map((k, i) => `<li${i <= at ? ' class="on"' : ''}>${flow[k]}</li>`).join('')}</ul><p>Если понадобится что-то уточнить, ${o.nocall ? 'напишем в WhatsApp' : 'позвоним'} на ${esc(o.phone)}.</p>`}${sum}`;
+    $('#done-bar').innerHTML = '<button class="btn" type="button" data-close>Вернуться на сайт</button><button class="btn low" type="button" data-again>Повторить заказ</button>';
+  } else {
+    $('#done-in').innerHTML = `<h3>Остался один шаг</h3><p>Заказ № ${o.no} собран. Отправьте его ${SHOP.phone ? 'нам' : 'в чат с нами'} в WhatsApp, текст уже готов. Как только сообщение придёт, начнём готовить.</p><pre>${esc(orderText(o))}</pre>`;
+    $('#done-bar').innerHTML = `<a class="btn" href="${esc(waLink(orderText(o)))}" target="_blank" rel="noopener">Отправить в WhatsApp</a><button class="btn low" type="button" data-copy="order">Скопировать текст</button><button class="txtbtn" type="button" data-again>Изменить заказ</button>`;
+  }
+}
+function chip() { const L = S.last, on = L?.ok && !['done', 'cancel'].includes(L.o.status) && !$('#cart').open; $('#chip').hidden = !on; if (on) $('#chip').textContent = `Заказ № ${L.o.no}: ${FLOW[L.o.way][L.o.status].toLowerCase()}`; }
+
+/* ===== Хранилище: заказы и сообщения видит только владелец ===== */
+const link = (async () => { const c = window.claude; if (!c?.use) return null; const [db, user] = await Promise.all([c.use('db'), c.use('user')]); if (!db || !user) return null; const [id, adm] = await Promise.all([user.id(), user.canEdit()]); return { db, id, adm }; })().catch(() => null);
+const again = async fn => { try { return await fn(); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); return fn(); } };
+async function store(kind, id, data) {
+  const l = await soon(link, 8000); if (!l?.id) return false; const me = kind + '/' + l.id;
+  const job = (async () => { await again(() => l.db.doc(me).set({ last: data.ts })); await again(() => l.db.doc(me + '/list/' + id).set(data)); return true; })().catch(() => false);
+  return !!(await soon(job, 12000));
+}
+let off = null;
+function watch() { off?.(); off = null; const L = S.last; if (!L?.ok) return; link.then(l => { if (l?.id && S.last === L) off = l.db.doc(`orders/${l.id}/list/${L.id}`).onSnapshot(s => { if (!s.exists) return; L.o.status = s.data().status; keep(); if (S.ui === 'done') drawDone(); chip(); }, () => {}); }); }
+
+/* ===== Обратная связь ===== */
+$('#fb').addEventListener('input', e => { readForm($('#fb'), S.fb); if (e.target.closest('.f')?.querySelector('.err')) bad(e.target); syncFb(); });
+function syncFb() { $('#fb-rate').hidden = S.fb.kind !== 'review'; $('#stars').dataset.n = S.fb.rate || 0; }
+$('#fb').addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return; readForm($('#fb'), S.fb); const f = S.fb;
+  const wrong = [bad($('#b-text'), f.text.trim() ? '' : 'Напишите пару слов'), bad($('#b-phone'), f.phone && !phoneOk(f.phone) ? 'Нужны все 11 цифр номера' : f.kind === 'issue' && !f.phone ? 'Оставьте номер, чтобы мы могли ответить' : '')].filter(Boolean);
+  if (wrong.length) return wrong[0].focus();
+  busy = true; const btn = $('#b-send'); btn.disabled = true; btn.textContent = 'Отправляем…';
+  const ts = Date.now(), m = { ts, kind: f.kind, rate: f.kind === 'review' ? +f.rate || 0 : 0, text: f.text.trim(), name: f.name.trim(), phone: f.phone, status: 'new' };
+  const ok = await store('feedback', ts.toString(36) + Math.random().toString(36).slice(2, 6), m);
+  fbText = [KIND[m.kind] + ' с сайта' + (m.rate ? `, оценка ${m.rate} из 5` : ''), m.text, [m.name, m.phone].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+  $('#fb-sent').innerHTML = ok ? `<h3>Сообщение отправлено</h3><p>${m.phone ? 'Прочитаем и ответим на ' + esc(m.phone) + '.' : 'Спасибо, мы его прочитаем.'}</p><button class="btn low" type="button" data-fb>Написать ещё</button>`
+    : `<h3>Остался один шаг</h3><p>Отправьте сообщение в WhatsApp, текст уже готов.</p><pre>${esc(fbText)}</pre><div class="acts"><a class="btn" href="${esc(waLink(fbText))}" target="_blank" rel="noopener">Отправить в WhatsApp</a><button class="btn low" type="button" data-copy="fb">Скопировать текст</button><button class="txtbtn" type="button" data-fb="edit">Изменить</button></div>`;
+  $('#fb').hidden = true; $('#fb-sent').hidden = false; busy = false; btn.disabled = false; btn.textContent = 'Отправить сообщение';
+  if (ok) { S.fb = { kind: 'review' }; fillForm($('#fb'), S.fb); syncFb(); }
+});
+let fbText = '';
+
+/* ===== Панель владельца ===== */
+const box = { orders: {}, feedback: {} }, subs = {}; let tab = 'active', loaded = false, late = false, sure = '';
+const all = k => Object.values(box[k]).flat().filter(x => x && typeof x === 'object').sort((a, b) => b.ts - a.ts);
+const live = o => !['done', 'cancel'].includes(o.status), stage = o => NEXT[o.status] ? o.status : 'new';
+const NEXT = { new: () => ['cook', 'Начать готовить'], cook: o => ['go', o.way === 'self' ? 'Готов к выдаче' : 'Отдать курьеру'], go: o => ['done', o.way === 'self' ? 'Выдан' : 'Доставлен'] };
+link.then(l => {
+  if (!l?.adm) return; $('#panel-btn').hidden = false;
+  const slow = setTimeout(() => { late = true; drawPanel(); }, 10000), fail = () => { late = true; clearTimeout(slow); drawPanel(); };
+  for (const kind of ['orders', 'feedback']) l.db.collection(kind).onSnapshot(s => {
+    if (!s.metadata?.fromCache) { loaded = true; late = false; clearTimeout(slow); }
+    s.docs.forEach(d => { const key = kind + '/' + d.id; if (subs[key]) return; subs[key] = l.db.collection(key + '/list').orderBy('ts', 'desc').limit(200).onSnapshot(q => { box[kind][d.id] = q.docs.map(x => ({ ...x.data(), path: key + '/list/' + x.id })); drawPanel(); }, fail); });
+    drawPanel();
+  }, fail);
+});
+const LEVEL = { new: 'Новый', cook: 'Готовится', go: 'В пути', done: 'Выполнен', cancel: 'Отменён' };
+function drawPanel() {
+  const ord = all('orders'), act = ord.filter(live), msg = all('feedback'), fresh = act.filter(o => o.status === 'new').length + msg.filter(m => m.status === 'new').length;
+  const badge = $('#panel-btn i'); badge.hidden = !fresh; badge.textContent = fresh;
+  if (!$('#panel').open) return;
+  $('#p-tabs').innerHTML = chipRow({ active: `В работе (${act.length})`, all: 'Все', msg: `Сообщения (${msg.length})` }, tab);
+  const list = tab === 'msg' ? msg : tab === 'all' ? ord : act;
+  const del = p => `<button class="txtbtn" type="button" data-del="${esc(p)}">${sure === p ? 'Точно удалить?' : 'Удалить'}</button>`;
+  $('#p-in').innerHTML = (SHOP.phone ? '' : '<p class="warn"><b>Нужен номер WhatsApp.</b> Гости, которые откроют сайт по ссылке, не могут записывать заказы сюда: их заказ уходит сообщением в WhatsApp. Пришлите номер Claude в чат, и сообщения будут приходить сразу вам.</p>')
+    + (late ? `<p class="warn">${loaded ? 'Связь прервалась, список может отставать.' : 'Не получается загрузить заказы. Проверьте интернет, список обновится сам.'}</p>` : '')
+    + (list.length ? list.map(x => tab === 'msg'
+      ? `<div class="ord"><div><h4>${KIND[x.kind] || 'Сообщение'}${x.rate ? `: ${+x.rate} из 5` : ''}</h4><p>${esc(x.text)}</p></div><div><p>${esc(x.name) || 'Без имени'}</p>${x.phone ? `<a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>` : ''}<p class="fine">${when(x.ts)}</p></div><div class="acts">${x.status === 'new' ? `<button class="btn" type="button" data-set="${esc(x.path)}|read">Прочитано</button>` : ''}${del(x.path)}</div></div>`
+      : `<div class="ord"><div><h4>№ ${esc(x.no)}, ${x.way === 'self' && x.status === 'go' ? 'Можно забирать' : LEVEL[x.status] || ''}</h4><ul>${(Array.isArray(x.items) ? x.items : []).map(i => `<li>${+i.q} × ${esc(i.n)}${i.about ? ` <small>${esc(i.about)}</small>` : ''}</li>`).join('')}</ul>${x.note ? `<p>«${esc(x.note)}»</p>` : ''}<b>${tg(x.total)}, ${esc(payText(x))}</b></div><div><p>${esc(addrText(x))}</p><p>${esc(x.time)}</p><p>${esc(x.name)}, <a href="tel:${esc(String(x.phone || '').replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></p>${x.nocall ? '<p class="fine">Не звонить, написать в WhatsApp</p>' : ''}<p class="fine">Оформлен ${when(x.ts)}</p></div><div class="acts">${live(x) ? `<button class="btn" type="button" data-set="${esc(x.path)}|${NEXT[stage(x)](x)[0]}">${NEXT[stage(x)](x)[1]}</button><button class="txtbtn" type="button" data-set="${esc(x.path)}|cancel">Отменить</button>` : del(x.path)}</div></div>`).join('')
+      : `<div class="empty"><h3>${!loaded && !late ? 'Загружаем…' : tab === 'msg' ? 'Сообщений пока нет' : tab === 'all' ? 'Заказов пока нет' : 'Новых заказов нет'}</h3>${loaded ? `<p>${tab === 'msg' ? 'Здесь появятся отзывы и вопросы из формы обратной связи.' : 'Оформите пробный заказ на сайте: он появится здесь через секунду.'}</p>` : ''}</div>`);
+}
+$('#panel-btn').onclick = () => { $('#panel').showModal(); drawPanel(); };
+$('#p-tabs').onclick = e => { const v = e.target.dataset.v; if (v) { tab = v; sure = ''; drawPanel(); } };
+$('#p-in').onclick = async e => {
+  const b = e.target.closest('[data-set],[data-del]'); if (!b) return; const l = await link;
+  if (b.dataset.del) { if (sure !== b.dataset.del) { sure = b.dataset.del; return drawPanel(); } sure = ''; }
+  b.disabled = true;
+  try { if (b.dataset.del) await l.db.doc(b.dataset.del).delete(); else { const [path, status] = b.dataset.set.split('|'); await again(() => l.db.doc(path).update({ status })); } }
+  catch { b.disabled = false; b.textContent = 'Не сохранилось, ещё раз'; }
+};
+
+/* ===== «Что внутри»: при прокрутке слои ложатся на лаваш и сворачиваются в готовую шаурму ===== */
+{
+  const st = $('#stage'), run = st.parentElement, still = matchMedia('(prefers-reduced-motion:reduce)');
+  const lay = [...st.querySelectorAll('[data-r]')].map(e => ({ e, y: +e.style.getPropertyValue('--y'), r: +e.dataset.r })), base = lay.find(l => l.r === 0);
+  const cut = v => Math.min(1, Math.max(0, v)), ease = v => { v = cut(v); return v * v * (3 - 2 * v); };
+  let wait = 0;
+  const build = () => {
+    wait = 0; const H = st.offsetHeight, u = base.e.offsetWidth / 58, far = run.offsetHeight - H;
+    const p = still.matches || far < 50 ? 0 : cut((st.getBoundingClientRect().top - run.getBoundingClientRect().top) / far);
+    const floor = (base.y - 24 * ease((p - .06) / .56)) / 100 * H; let n = 0;
+    for (const l of lay) { const y0 = l.y / 100 * H, to = floor + l.r * u, t = l.r < 0 ? ease((p - .05 - .043 * ++n) / .37) : 1; l.e.style.transform = `translate3d(0,${((to - y0) * t).toFixed(1)}px,0)`; }
+    st.style.setProperty('--o', (1 - cut((p - .02) / .1)).toFixed(2)); st.classList.toggle('done', p > .73);
+  };
+  const ask = () => { wait ||= requestAnimationFrame(build); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); still.addEventListener('change', ask); build();
+}
+
+/* ===== Общие клики ===== */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-open],[data-add],[data-q],[data-edit],[data-undo],[data-step],[data-close],[data-again],[data-copy],[data-fb]'); if (!t) return; const d = t.dataset;
+  if (d.open) openSheet(d.open);
+  else if (d.add) put({ id: d.add, q: 1 });
+  else if (d.q) { const at = d.q.lastIndexOf('|'), way = d.q.slice(at + 1), k = d.q.slice(0, at), root = t.closest('#cart-in') ? '#cart-in' : '#extras'; qty(k, +way); $$(root + ' [data-q]').find(b => b.dataset.q === d.q)?.focus(); }
+  else if (d.edit) { const l = S.cart.find(x => x.k === d.edit); if (l?.id === 'own') { $('#cart').close(); editOwn(l); } else if (l) openSheet(l.id, l); }
+  else if ('undo' in d) { S.cart.splice(undo.at, 0, undo.l); undo = null; drawCart(); }
+  else if (d.step) show(d.step);
+  else if ('close' in d) { const w = t.closest('dialog'); w.close(); if (w.id === 'cart' && !S.cart.length && S.ui === 'cart') $('#menu').scrollIntoView(); }
+  else if ('again' in d) { const L = S.last; S.cart = L.cart.map(l => ({ ...l })); if (!L.ok) { S.form.note = L.o.note; $('#o-note').value = L.o.note; S.last = null; } drawCart(); show(L.ok ? 'cart' : 'form'); }
+  else if (d.copy) { const text = d.copy === 'fb' ? fbText : orderText(S.last.o); try { await navigator.clipboard.writeText(text); t.textContent = 'Скопировано'; } catch { const p = (d.copy === 'fb' ? $('#fb-sent') : $('#done-in')).querySelector('pre'); getSelection().selectAllChildren(p); t.textContent = 'Текст выделен, скопируйте'; } }
+  else if ('fb' in d) { $('#fb').hidden = false; $('#fb-sent').hidden = true; $('#b-text').focus(); }
+});
+$('#cart-btn').onclick = () => show('cart');
+$('#chip').onclick = () => show('done');
+$$('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d) d.close(); }); });
+$('#cart').addEventListener('close', () => { S.ui = null; chip(); });
+
+/* ===== Тексты из настроек и запуск ===== */
+{
+  const m = mins(), o = SHOP.open * 60, c = SHOP.close * 60, big = n => n ? Number(n).toLocaleString('ru-RU') + ' <i>₸</i>' : '0 <i>₸</i>';
+  $('#now').textContent = m >= o && m < c ? `Открыто до ${hm(c)}` : `Откроемся в ${hm(o)}, заказать можно сейчас`;
+  $('#hours').textContent = `Каждый день с ${hm(o)} до ${hm(c)}`;
+  if (SHOP.phone) { $('#tel').hidden = false; $('#tel').innerHTML = `<a href="tel:+${SHOP.phone}">${tel(SHOP.phone)}</a>`; }
+  $('#zones').innerHTML = Object.values(SHOP.zones).map(z => [z.n, z.fee, z.t]).concat([[SHOP.self.n, 0, SHOP.self.t]]).map(([n, f, t]) => `<div><dt>${n}</dt><dd><b>${big(f)}</b>${t}</dd></div>`).join('');
+  $('#dtext').textContent = `От ${tg(SHOP.free)} везём бесплатно на любой берег. Платите при получении: Kaspi QR, картой или наличными.`;
+  $('#credits').innerHTML = 'Снимки с Unsplash, свободная лицензия: ' + Object.entries(CREDITS).map(([id, n]) => `<a href="https://unsplash.com/@${id}" target="_blank" rel="noopener">${n}</a>`).join(', ') + '.';
+  $('#fb-kind').innerHTML = Object.entries(KIND).map(([k, n]) => opt('radio', 'kind', k, n, '', k === 'review')).join('');
+  $('#stars').innerHTML = [1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="rate" id="rate-${n}" value="${n}" aria-label="${n} из 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg></label>`).join('');
+  $('#f-way').innerHTML = opt('radio', 'way', 'delivery', 'Доставка', '', 1) + opt('radio', 'way', 'self', 'Самовывоз', SHOP.self.t);
+  $('#f-zone').innerHTML = Object.entries(SHOP.zones).map(([k, z]) => opt('radio', 'zone', k, z.n, `${tg(z.fee)}, ${z.t}`, k === 'right')).join('');
+  $('#f-pay').innerHTML = Object.entries(PAY).map(([k, n]) => opt('radio', 'pay', k, n, '', k === 'kaspi')).join('');
+}
+drawMenu();
+reveal('#how');
+const hot = window.claude?.hot;
+const start = d => {
+  let old = {}; try { old = JSON.parse(localStorage.getItem('kenesary4')) || {}; } catch {}
+  const src = { ...old, ...(d || {}) };
+  S.cart = (Array.isArray(src.cart) ? src.cart : []).filter(l => M[l?.id] && l.q > 0 && l.k && (l.id !== 'own' || ownOk(l))); S.form = { ...S.form, ...src.form }; S.fb = { ...S.fb, ...src.fb }; S.last = src.last?.o?.items ? src.last : null;
+  if (!SHOP.zones[S.form.zone]) S.form.zone = 'right'; if (!PAY[S.form.pay]) S.form.pay = 'kaspi'; if (S.form.way !== 'self') S.form.way = 'delivery';
+  fillForm($('#s-form'), S.form); fillForm($('#fb'), S.fb); syncFb(); drawCart(); watch(); chip();
+  if (d?.ui && (d.ui !== 'form' || S.cart.length)) show(d.ui);
+};
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
